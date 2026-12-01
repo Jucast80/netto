@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="meta-description" name="description" content="Soporte y Atención al Cliente de Netto App® – Canales oficiales de contacto, facturación y asistencia técnica.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; frame-ancestors 'none';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <title>Soporte | Netto App®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#10b981',
+                        brandHover: '#059669',
+                        bgDark: '#0f172a',
+                        cardDark: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased min-h-screen flex flex-col items-center py-8 px-4">
+
+    <!-- Top Bar: Volver + Selector de idioma -->
+    <div class="w-full max-w-3xl flex items-center justify-between mb-6">
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-brand bg-white border border-gray-200 px-4 py-2 rounded-full shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span id="back-home-label">Volver al inicio</span>
+        </a>
+        <div class="inline-flex items-center bg-white border border-gray-200 rounded-full p-1 shadow-sm" role="group" aria-label="Language">
+            <button type="button" id="lang-btn-es" data-lang-btn="es" class="px-3 py-1 rounded-full text-xs font-extrabold transition-colors bg-gray-900 text-white">ES</button>
+            <button type="button" id="lang-btn-en" data-lang-btn="en" class="px-3 py-1 rounded-full text-xs font-extrabold transition-colors text-gray-500 hover:text-gray-900">EN</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full max-w-3xl text-center mb-8">
+        <a href="/" class="inline-block text-3xl font-black tracking-tight text-gray-900 hover:opacity-80 transition-opacity">NETTO APP®</a>
+        <h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-gray-900 mt-3">Soporte y Atención al Cliente</h1>
+        <p id="page-subtitle" class="text-sm text-gray-500 mt-2 font-medium">¿Necesitas ayuda con tu cuenta, suscripción o facturación? Estamos aquí para ayudarte.</p>
+    </header>
+
+    <!-- Content -->
+    <main class="w-full max-w-3xl space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h2 id="card1-title" class="font-bold text-gray-900 text-base mb-1">Soporte Técnico y Cuenta</h2>
+                <p id="card1-desc" class="text-sm text-gray-600 mb-3">Incidencias técnicas, acceso a la app, sincronización con Google Drive o dudas operativas.</p>
+                <a href="mailto:soporte@nettoapp.eu" class="text-sm font-bold text-brand hover:underline">soporte@nettoapp.eu</a>
+            </section>
+
+            <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <h2 id="card2-title" class="font-bold text-gray-900 text-base mb-1">Facturación, Legal y RGPD</h2>
+                <p id="card2-desc" class="text-sm text-gray-600 mb-3">Consultas sobre suscripciones, facturas, privacidad (DPO) o ejercicio de derechos ARCO+.</p>
+                <a href="mailto:info@nettoapp.eu" class="text-sm font-bold text-brand hover:underline">info@nettoapp.eu</a>
+            </section>
+        </div>
+
+        <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-3">
+            <h2 id="info-title" class="font-bold text-gray-900 text-base">Información de Atención al Cliente</h2>
+            <p id="info-hours" class="text-sm text-gray-600"><strong class="text-gray-900">Horario de atención:</strong> Lunes a Viernes de 09:00 a 18:00 (CET/CEST, España).</p>
+            <p id="info-inapp" class="text-sm text-gray-600"><strong class="text-gray-900">Soporte integrado en la app:</strong> También puedes abrir un ticket directamente desde Netto App® (Perfil → Ayuda y Soporte) con diagnóstico automático.</p>
+            <p id="info-billing" class="text-sm text-gray-600"><strong class="text-gray-900">Suscripciones y facturas:</strong> Puedes gestionar tu plan, método de pago o descargar tus facturas en PDF iniciando sesión en el <a href="/" class="text-brand font-semibold underline">Portal de Suscripciones</a>.</p>
+            <p id="info-entity" class="text-sm text-gray-600"><strong class="text-gray-900">Titular del servicio:</strong> Juan C. Sierra T. · España.</p>
+        </section>
+
+        <div class="text-center pt-2">
+            <a href="/" id="cta-home" class="inline-flex items-center justify-center bg-brand hover:bg-brandHover text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-colors">
+                Volver a Netto App®
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-3xl mt-10 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <span>© 2026 NETTO APP® · Juan C. Sierra T.</span>
+        <nav class="flex flex-wrap items-center gap-4 font-semibold">
+            <a href="/" id="footer-home" class="hover:text-brand transition-colors">Inicio</a>
+            <a href="/terminos" id="footer-terms" class="hover:text-brand transition-colors">Términos del Servicio</a>
+            <a href="/privacidad" id="footer-privacy" class="hover:text-brand transition-colors">Política de Privacidad</a>
+            <a href="/soporte" id="footer-support" class="text-brand font-bold">Soporte</a>
+        </nav>
+    </footer>
+
+    <script>
+        const COPY = {
+            es: {
+                docTitle: 'Soporte | Netto App®',
+                metaDesc: 'Soporte y Atención al Cliente de Netto App® – Canales oficiales de contacto, facturación y asistencia técnica.',
+                backHome: 'Volver al inicio',
+                pageTitle: 'Soporte y Atención al Cliente',
+                pageSubtitle: '¿Necesitas ayuda con tu cuenta, suscripción o facturación? Estamos aquí para ayudarte.',
+                card1Title: 'Soporte Técnico y Cuenta',
+                card1Desc: 'Incidencias técnicas, acceso a la app, sincronización con Google Drive o dudas operativas.',
+                card2Title: 'Facturación, Legal y RGPD',
+                card2Desc: 'Consultas sobre suscripciones, facturas, privacidad (DPO) o ejercicio de derechos ARCO+.',
+                infoTitle: 'Información de Atención al Cliente',
+                infoHoursLabel: 'Horario de atención:',
+                infoHoursText: ' Lunes a Viernes de 09:00 a 18:00 (CET/CEST, España).',
+                infoInAppLabel: 'Soporte integrado en la app:',
+                infoInAppText: ' También puedes abrir un ticket directamente desde Netto App® (Perfil → Ayuda y Soporte) con diagnóstico automático.',
+                infoBillingLabel: 'Suscripciones y facturas:',
+                infoBillingBefore: ' Puedes gestionar tu plan, método de pago o descargar tus facturas en PDF iniciando sesión en el ',
+                infoBillingLink: 'Portal de Suscripciones',
+                infoBillingAfter: '.',
+                infoEntityLabel: 'Titular del servicio:',
+                infoEntityText: ' Juan C. Sierra T. · España.',
+                ctaHome: 'Volver a Netto App®',
+                footerHome: 'Inicio',
+                footerTerms: 'Términos del Servicio',
+                footerPrivacy: 'Política de Privacidad',
+                footerSupport: 'Soporte',
+            },
+            en: {
+                docTitle: 'Support | Netto App®',
+                metaDesc: 'Netto App® Customer Support – Official contact channels, billing assistance and technical help.',
+                backHome: 'Back to Home',
+                pageTitle: 'Support & Customer Service',
+                pageSubtitle: 'Need help with your account, subscription, or billing? We are here to assist you.',
+                card1Title: 'Technical & Account Support',
+                card1Desc: 'Technical issues, app access, Google Drive sync, or operational questions.',
+                card2Title: 'Billing, Legal & GDPR',
+                card2Desc: 'Questions regarding subscriptions, invoices, privacy (DPO), or GDPR rights.',
+                infoTitle: 'Customer Service Information',
+                infoHoursLabel: 'Support hours:',
+                infoHoursText: ' Monday to Friday, 09:00 – 18:00 (CET/CEST, Spain).',
+                infoInAppLabel: 'In-app support:',
+                infoInAppText: ' You can also submit a ticket directly inside Netto App® (Profile → Help & Support) with automatic diagnostics.',
+                infoBillingLabel: 'Subscriptions & invoices:',
+                infoBillingBefore: ' You can manage your plan, payment method, or download PDF invoices by signing in at the ',
+                infoBillingLink: 'Subscriptions Portal',
+                infoBillingAfter: '.',
+                infoEntityLabel: 'Service operator:',
+                infoEntityText: ' Juan C. Sierra T. · Spain.',
+                ctaHome: 'Back to Netto App®',
+                footerHome: 'Home',
+                footerTerms: 'Terms of Service',
+                footerPrivacy: 'Privacy Policy',
+                footerSupport: 'Support',
+            }
+        };
+
+        function setLabeledText(el, label, text) {
+            el.replaceChildren();
+            const strong = document.createElement('strong');
+            strong.className = 'text-gray-900';
+            strong.textContent = label;
+            el.appendChild(strong);
+            el.appendChild(document.createTextNode(text));
+        }
+
+        function detectLang() {
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            if (urlLang === 'es' || urlLang === 'en') return urlLang;
+            try {
+                const saved = localStorage.getItem('netto_web_lang');
+                if (saved === 'es' || saved === 'en') return saved;
+            } catch {}
+            return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+        }
+
+        function applyLang(lang) {
+            const safeLang = lang === 'en' ? 'en' : 'es';
+            try { localStorage.setItem('netto_web_lang', safeLang); } catch {}
+            document.documentElement.lang = safeLang;
+
+            const c = COPY[safeLang];
+            document.title = c.docTitle;
+            document.getElementById('meta-description').setAttribute('content', c.metaDesc);
+            document.getElementById('back-home-label').textContent = c.backHome;
+            document.getElementById('page-title').textContent = c.pageTitle;
+            document.getElementById('page-subtitle').textContent = c.pageSubtitle;
+            document.getElementById('card1-title').textContent = c.card1Title;
+            document.getElementById('card1-desc').textContent = c.card1Desc;
+            document.getElementById('card2-title').textContent = c.card2Title;
+            document.getElementById('card2-desc').textContent = c.card2Desc;
+            document.getElementById('info-title').textContent = c.infoTitle;
+
+            setLabeledText(document.getElementById('info-hours'), c.infoHoursLabel, c.infoHoursText);
+            setLabeledText(document.getElementById('info-inapp'), c.infoInAppLabel, c.infoInAppText);
+            setLabeledText(document.getElementById('info-entity'), c.infoEntityLabel, c.infoEntityText);
+
+            const billingEl = document.getElementById('info-billing');
+            billingEl.replaceChildren();
+            const bStrong = document.createElement('strong');
+            bStrong.className = 'text-gray-900';
+            bStrong.textContent = c.infoBillingLabel;
+            const bLink = document.createElement('a');
+            bLink.href = '/';
+            bLink.className = 'text-brand font-semibold underline';
+            bLink.textContent = c.infoBillingLink;
+            billingEl.appendChild(bStrong);
+            billingEl.appendChild(document.createTextNode(c.infoBillingBefore));
+            billingEl.appendChild(bLink);
+            billingEl.appendChild(document.createTextNode(c.infoBillingAfter));
+
+            document.getElementById('cta-home').textContent = c.ctaHome;
+            document.getElementById('footer-home').textContent = c.footerHome;
+            document.getElementById('footer-terms').textContent = c.footerTerms;
+            document.getElementById('footer-privacy').textContent = c.footerPrivacy;
+            document.getElementById('footer-support').textContent = c.footerSupport;
+
+            document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+                const active = btn.getAttribute('data-lang-btn') === safeLang;
+                btn.classList.toggle('bg-gray-900', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('text-gray-500', !active);
+                btn.classList.toggle('hover:text-gray-900', !active);
+            });
+        }
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+            btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang-btn')));
+        });
+
+        applyLang(detectLang());
+    </script>
+</body>
+</html>

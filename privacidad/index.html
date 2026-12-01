@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="meta-description" name="description" content="Política de Privacidad de Netto App® – Cumplimiento RGPD, LOPDGDD, AI Act y pasarela segura Stripe.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; frame-ancestors 'none';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <title>Política de Privacidad | Netto App®</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#10b981',
+                        brandHover: '#059669',
+                        bgDark: '#0f172a',
+                        cardDark: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased min-h-screen flex flex-col items-center py-8 px-4">
+
+    <!-- Top Bar: Volver + Selector de idioma -->
+    <div class="w-full max-w-3xl flex items-center justify-between mb-6">
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-brand bg-white border border-gray-200 px-4 py-2 rounded-full shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span id="back-home-label">Volver al inicio</span>
+        </a>
+        <div class="inline-flex items-center bg-white border border-gray-200 rounded-full p-1 shadow-sm" role="group" aria-label="Language">
+            <button type="button" id="lang-btn-es" data-lang-btn="es" class="px-3 py-1 rounded-full text-xs font-extrabold transition-colors bg-gray-900 text-white">ES</button>
+            <button type="button" id="lang-btn-en" data-lang-btn="en" class="px-3 py-1 rounded-full text-xs font-extrabold transition-colors text-gray-500 hover:text-gray-900">EN</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full max-w-3xl text-center mb-8">
+        <a href="/" class="inline-block text-3xl font-black tracking-tight text-gray-900 hover:opacity-80 transition-opacity">NETTO APP®</a>
+        <h1 id="page-title" class="text-2xl md:text-3xl font-extrabold text-gray-900 mt-3">Política de Privacidad</h1>
+        <p id="page-subtitle" class="text-sm text-gray-500 mt-2 font-medium">Protección de datos personales, fiscales y laborales conforme al RGPD y LOPDGDD.</p>
+    </header>
+
+    <!-- Content -->
+    <main class="w-full max-w-3xl space-y-4" id="legal-sections-container"></main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-3xl mt-10 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <span>© 2026 NETTO APP® · Juan C. Sierra T.</span>
+        <nav class="flex flex-wrap items-center gap-4 font-semibold">
+            <a href="/" id="footer-home" class="hover:text-brand transition-colors">Inicio</a>
+            <a href="/terminos" id="footer-terms" class="hover:text-brand transition-colors">Términos del Servicio</a>
+            <a href="/privacidad" id="footer-privacy" class="text-brand font-bold">Política de Privacidad</a>
+            <a href="/soporte" id="footer-support" class="hover:text-brand transition-colors">Soporte</a>
+        </nav>
+    </footer>
+
+    <script>
+        const COPY = {
+            es: {
+                docTitle: 'Política de Privacidad | Netto App®',
+                metaDesc: 'Política de Privacidad de Netto App® – Cumplimiento RGPD, LOPDGDD, AI Act y pasarela segura Stripe.',
+                backHome: 'Volver al inicio',
+                pageTitle: 'Política de Privacidad',
+                pageSubtitle: 'Protección de datos personales, fiscales y laborales conforme al RGPD y LOPDGDD.',
+                footerHome: 'Inicio',
+                footerTerms: 'Términos del Servicio',
+                footerPrivacy: 'Política de Privacidad',
+                footerSupport: 'Soporte',
+                sections: [
+                    { title: '1. Responsable del Tratamiento', text: 'Identidad: Juan C. Sierra T.\nContacto Legal y DPO: info@nettoapp.eu\nRegistro de Actividades de Tratamiento (RAT): Mantenemos un registro interno conforme al Art. 30 del RGPD.' },
+                    { title: '2. Finalidad y Base Legitimadora (Arts. 13 y 14 RGPD)', text: 'Recopilamos información básica (email, nombre) y financiera (facturas, NIF, clientes).\n- Base 1 (Ejecución de contrato): Para proveer el servicio de digitalización y cálculo de impuestos.\n- Base 2 (Obligación Legal): Mantenimiento de registros fiscales (RD 1007/2023) y laborales (RD-ley 8/2019).\n- Base 3 (Consentimiento): Sincronización voluntaria con Google Drive y permisos puntuales de geolocalización.' },
+                    { title: '3. Integración con Inteligencia Artificial (AI Act)', text: 'Para ofrecer lectura de facturas (OCR) y asistencia financiera avanzada, Netto App® procesa información a través de proveedores de IA líderes (ej. OpenAI). La IA tiene acceso bajo demanda a los registros financieros del usuario (facturas, gastos, clientes) estrictamente para proporcionar análisis personalizados y proactivos (ej. detectar facturas impagadas). Los datos se envían cifrados de forma transitoria. Según nuestros SLA, estos proveedores NO utilizan los datos para entrenar modelos públicos. Los datos quedan aislados por usuario y las interacciones están explícitamente etiquetadas para evitar confusión.' },
+                    { title: '4. Plazos de Conservación', text: 'Los datos financieros y fiscales se retendrán durante 4 años desde el final del ejercicio fiscal correspondiente, para cumplir con la Ley General Tributaria de España. Asimismo, los registros del control horario laboral (fichajes, pausas y geolocalizaciones puntuales) se conservarán obligatoriamente durante el plazo legal de cuatro (4) años exigido por el art. 34.9 del Estatuto de los Trabajadores, permaneciendo a disposición de las personas trabajadoras, sus representantes legales y la Inspección de Trabajo y Seguridad Social. Tras este periodo, o en caso de eliminación de cuenta, los datos serán destruidos o anonimizados irreversiblemente.' },
+                    { title: '5. Derechos del Usuario (ARCO+)', text: 'El usuario tiene derecho de Acceso, Rectificación, Cancelación, Oposición y Portabilidad. Puede ejercer estos derechos eliminando su cuenta desde los Ajustes de la app, o escribiendo a info@nettoapp.eu.' },
+                    { title: '6. Geolocalización en Fichajes (GPS Puntual - Sin Rastreo en Segundo Plano)', text: 'En estricto cumplimiento del RGPD y del art. 90 de la Ley Orgánica 3/2018 (LOPDGDD), la geolocalización del dispositivo se captura de forma estática, cifrada y puntual única y exclusivamente en el instante exacto en que la persona trabajadora pulsa para registrar la entrada o salida de su jornada. Netto App® NO realiza seguimiento continuo ni geolocalización en segundo plano (background tracking), protegiendo la intimidad y el derecho a la desconexión digital de los trabajadores.' },
+                    { title: '7. Relación Laboral: Responsable vs. Encargado del Tratamiento (Art. 28 RGPD)', text: 'Respecto a los datos de los empleados tratados en el Entorno Tiempo (fichajes, horas, correos, incidencias), el autónomo o empresa empleadora actúa como Responsable del Tratamiento y Netto App® actúa como Encargado del Tratamiento, procesando la información exclusivamente bajo las directrices del empleador para dar cumplimiento a sus obligaciones laborales.' },
+                    { title: '8. Pasarela de Pagos Segura (Stripe)', text: 'Todos los pagos de suscripciones y asientos de empleados se procesan a través de Stripe Payments Europe, Ltd., bajo los más altos estándares de seguridad bancaria (certificación PCI-DSS Nivel 1). Netto App® nunca recopila ni almacena números de tarjeta bancaria.' }
+                ]
+            },
+            en: {
+                docTitle: 'Privacy Policy | Netto App®',
+                metaDesc: 'Netto App® Privacy Policy – GDPR, Spanish LOPDGDD, EU AI Act compliance and secure Stripe payments.',
+                backHome: 'Back to Home',
+                pageTitle: 'Privacy Policy',
+                pageSubtitle: 'Protection of personal, fiscal, and labor data under GDPR and LOPDGDD.',
+                footerHome: 'Home',
+                footerTerms: 'Terms of Service',
+                footerPrivacy: 'Privacy Policy',
+                footerSupport: 'Support',
+                sections: [
+                    { title: '1. Data Controller', text: 'Identity: Juan C. Sierra T.\nLegal & DPO Contact: info@nettoapp.eu\nRecord of Processing Activities (ROPA): Maintained internally pursuant to Art. 30 GDPR.' },
+                    { title: '2. Purpose & Legal Basis (Arts. 13 & 14 GDPR)', text: 'We collect basic account data (email, name) and financial data (invoices, Tax IDs, clients).\n- Basis 1 (Contract Performance): To provide digitization and tax calculation services.\n- Basis 2 (Legal Obligation): Maintaining fiscal (RD 1007/2023) and labor (RD-ley 8/2019) records.\n- Basis 3 (Consent): Voluntary Google Drive sync and point-in-time clock-in geolocation.' },
+                    { title: '3. Artificial Intelligence Integration (AI Act)', text: 'To deliver OCR invoice reading and financial assistance, Netto App® processes information through leading AI providers (e.g., OpenAI). Data is transmitted encrypted transiently. Under our SLAs, these providers do NOT use your data to train public models. Data remains isolated per user.' },
+                    { title: '4. Retention Periods', text: 'Financial and fiscal records are retained for 4 years from the end of the corresponding tax year to comply with Spanish tax law. Labor time-tracking logs (clock-ins, breaks and point-in-time locations) are retained for the mandatory four (4) years required under Art. 34.9 of the Workers\' Statute. After this period, or upon account deletion, data is irreversibly deleted or anonymized.' },
+                    { title: '5. User Rights (GDPR)', text: 'You have rights of Access, Rectification, Erasure, Objection and Data Portability. You may exercise these rights by deleting your account in App Settings or writing to info@nettoapp.eu.' },
+                    { title: '6. Clock-In Geolocation (Point-in-Time Only - No Background Tracking)', text: 'In strict compliance with GDPR and Art. 90 of Spanish Law 3/2018 (LOPDGDD), device geolocation is captured statically and exclusively at the exact moment the worker taps to clock in or clock out. Netto App® NEVER performs continuous or background tracking.' },
+                    { title: '7. Employment Relationship: Controller vs. Processor (Art. 28 GDPR)', text: 'Regarding employee data processed in the Time workspace (clock-ins, hours, emails, incidents), the employer acts as Data Controller and Netto App® acts as Data Processor under the employer\'s instructions.' },
+                    { title: '8. Secure Payment Gateway (Stripe)', text: 'All subscription and seat payments are processed via Stripe Payments Europe, Ltd. under PCI-DSS Level 1 security standards. Netto App® never collects or stores credit card numbers.' }
+                ]
+            }
+        };
+
+        function detectLang() {
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            if (urlLang === 'es' || urlLang === 'en') return urlLang;
+            try {
+                const saved = localStorage.getItem('netto_web_lang');
+                if (saved === 'es' || saved === 'en') return saved;
+            } catch {}
+            return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+        }
+
+        function applyLang(lang) {
+            const safeLang = lang === 'en' ? 'en' : 'es';
+            try { localStorage.setItem('netto_web_lang', safeLang); } catch {}
+            document.documentElement.lang = safeLang;
+
+            const c = COPY[safeLang];
+            document.title = c.docTitle;
+            document.getElementById('meta-description').setAttribute('content', c.metaDesc);
+            document.getElementById('back-home-label').textContent = c.backHome;
+            document.getElementById('page-title').textContent = c.pageTitle;
+            document.getElementById('page-subtitle').textContent = c.pageSubtitle;
+            document.getElementById('footer-home').textContent = c.footerHome;
+            document.getElementById('footer-terms').textContent = c.footerTerms;
+            document.getElementById('footer-privacy').textContent = c.footerPrivacy;
+            document.getElementById('footer-support').textContent = c.footerSupport;
+
+            document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+                const active = btn.getAttribute('data-lang-btn') === safeLang;
+                btn.classList.toggle('bg-gray-900', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('text-gray-500', !active);
+                btn.classList.toggle('hover:text-gray-900', !active);
+            });
+
+            const container = document.getElementById('legal-sections-container');
+            container.replaceChildren();
+            c.sections.forEach((sec) => {
+                const card = document.createElement('section');
+                card.className = 'bg-white p-6 rounded-2xl border border-gray-200 shadow-sm';
+                const h2 = document.createElement('h2');
+                h2.className = 'font-bold text-gray-900 text-base mb-2';
+                h2.textContent = sec.title;
+                const p = document.createElement('p');
+                p.className = 'text-sm text-gray-600 leading-relaxed whitespace-pre-line';
+                p.textContent = sec.text;
+                card.appendChild(h2);
+                card.appendChild(p);
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+            btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang-btn')));
+        });
+
+        applyLang(detectLang());
+    </script>
+</body>
+</html>

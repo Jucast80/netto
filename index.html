@@ -144,7 +144,7 @@
                     <div class="flex items-start space-x-2 mt-4 mb-2">
                         <input type="checkbox" id="terms-checkbox" class="w-4 h-4 mt-0.5 text-brand rounded focus:ring-brand border-gray-300 cursor-pointer">
                         <label for="terms-checkbox" class="text-xs text-gray-600 cursor-pointer leading-tight">
-                            <span data-i18n="auth.terms_prefix">He leído y acepto los </span><a href="#" id="link-terms" class="text-brand underline font-semibold" data-i18n="auth.terms_link">Términos del Servicio</a><span data-i18n="auth.terms_middle"> y la </span><a href="#" id="link-privacy" class="text-brand underline font-semibold" data-i18n="auth.privacy_link">Política de Privacidad</a><span data-i18n="auth.terms_suffix">.</span>
+                            <span data-i18n="auth.terms_prefix">He leído y acepto los </span><a href="/terminos" target="_blank" rel="noopener noreferrer" id="link-terms" class="text-brand underline font-semibold" data-i18n="auth.terms_link">Términos del Servicio</a><span data-i18n="auth.terms_middle"> y la </span><a href="/privacidad" target="_blank" rel="noopener noreferrer" id="link-privacy" class="text-brand underline font-semibold" data-i18n="auth.privacy_link">Política de Privacidad</a><span data-i18n="auth.terms_suffix">.</span>
                         </label>
                     </div>
 
@@ -491,6 +491,16 @@
         </div>
     </div>
 
+    <!-- PUBLIC LEGAL & SUPPORT FOOTER -->
+    <footer class="w-full max-w-5xl mt-12 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <span>© 2026 NETTO APP® · Juan C. Sierra T.</span>
+        <nav class="flex flex-wrap items-center gap-5 font-semibold">
+            <a href="/terminos" class="hover:text-brand transition-colors" data-i18n="footer.terms">Términos del Servicio</a>
+            <a href="/privacidad" class="hover:text-brand transition-colors" data-i18n="footer.privacy">Política de Privacidad</a>
+            <a href="/soporte" class="hover:text-brand transition-colors" data-i18n="footer.support">Soporte</a>
+        </nav>
+    </footer>
+
     <!-- LEGAL MODAL -->
     <div id="legal-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeLegalModal()"></div>
@@ -748,6 +758,9 @@
                 'legal.modal_title': 'Términos',
                 'legal.terms_title': 'Términos de Servicio',
                 'legal.privacy_title': 'Política de Privacidad',
+                'footer.terms': 'Términos del Servicio',
+                'footer.privacy': 'Política de Privacidad',
+                'footer.support': 'Soporte',
                 'welcome.title_l1': '¡Bienvenido a Netto App® PRO!',
                 'welcome.title_l2': 'Tienes 14 días gratis.',
                 'welcome.subtitle': 'Queremos que descubras el verdadero poder de automatizar tu contabilidad. Durante los próximos 14 días, cuentas con acceso al Plan Autónomo Pro*.',
@@ -935,6 +948,9 @@
                 'legal.modal_title': 'Terms',
                 'legal.terms_title': 'Terms of Service',
                 'legal.privacy_title': 'Privacy Policy',
+                'footer.terms': 'Terms of Service',
+                'footer.privacy': 'Privacy Policy',
+                'footer.support': 'Support',
                 'welcome.title_l1': 'Welcome to Netto App® PRO!',
                 'welcome.title_l2': 'You have 14 free days.',
                 'welcome.subtitle': 'We want you to discover the true power of automating your accounting. For the next 14 days, you have access to the Freelancer Pro Plan*.',
@@ -1951,16 +1967,8 @@
         });
 
         // ==========================================
-        // ENLACES LEGALES (event listeners, no inline onclick)
+        // ENLACES LEGALES: /terminos y /privacidad se abren en nueva pestaña (target="_blank")
         // ==========================================
-        document.getElementById('link-terms').addEventListener('click', (e) => {
-            e.preventDefault();
-            showLegalModal('terms');
-        });
-        document.getElementById('link-privacy').addEventListener('click', (e) => {
-            e.preventDefault();
-            showLegalModal('privacy');
-        });
 
         // ==========================================
         // TOGGLE ANUAL / MENSUAL
