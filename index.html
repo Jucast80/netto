@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta id="meta-description" name="description" content="Portal de suscripciones de Netto App® – Gestión inteligente para autónomos.">
     <!-- CSP: bloquea XSS y recursos externos no autorizados -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://mjxyncbtlwvnrlbvrpmq.supabase.co https://accounts.google.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://mjxyncbtlwvnrlbvrpmq.supabase.co https://accounts.google.com; frame-ancestors 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://mjxyncbtlwvnrlbvrpmq.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com https://browser.sentry-cdn.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://mjxyncbtlwvnrlbvrpmq.supabase.co https://*.ingest.de.sentry.io https://eu.i.posthog.com https://eu-assets.i.posthog.com; frame-ancestors 'none';">
     <!-- Anti-clickjacking -->
     <meta http-equiv="X-Frame-Options" content="DENY">
     <title>Suscripciones | Netto App®</title>
@@ -32,6 +32,15 @@
             const s = document.createElement('script');
             s.src = 'https://unpkg.com/@supabase/supabase-js@2';
             document.head.appendChild(s);
+        }
+    </script>
+    <!-- Generador QR 100% local en cliente (cero envío de tokens a servidores externos) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script>
+        if (typeof window.qrcode !== 'function') {
+            const q = document.createElement('script');
+            q.src = 'https://unpkg.com/qrcode-generator@1.4.4/qrcode.min.js';
+            document.head.appendChild(q);
         }
     </script>
     <!-- Sentry Error Tracking -->
@@ -77,100 +86,94 @@
             <p class="text-gray-500 font-medium" data-i18n="common.loading">Cargando...</p>
         </div>
 
-        <!-- AUTH VIEW (Login / Registro) -->
-        <div id="auth-view" class="hidden max-w-md mx-auto bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+        <!-- AUTH VIEW (Acceso exclusivo tipo Cl@ve vía Netto App®) -->
+        <div id="auth-view" class="hidden max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
             <div class="p-8">
-                <h2 id="auth-title" class="text-2xl font-bold text-center mb-6" data-i18n="auth.login_title">Inicia Sesión</h2>
-                
-                <!-- ÚNICO FORM: solo el botón submit está dentro del form -->
-                <form id="login-form" class="space-y-4" novalidate>
-                    <!-- Campos exclusivos de Registro (paridad con la app móvil) -->
-                    <div id="signup-only-fields" class="hidden space-y-4">
-                        <div>
-                            <span class="block text-sm font-semibold text-gray-700 mb-2" data-i18n="role.question">¿Cómo vas a usar Netto App®?</span>
-                            <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="¿Cómo vas a usar Netto App®?" data-i18n-aria="role.question">
-                                <button type="button" role="radio" aria-checked="false" data-signup-role="autonomo"
-                                        class="signup-role-card text-left p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-brand transition-all focus:outline-none focus:ring-2 focus:ring-brand">
-                                    <div class="text-sm font-extrabold text-gray-900" data-i18n="role.autonomo_short">Autónomo / Empresa</div>
-                                    <div class="text-xs text-gray-500 mt-0.5 leading-snug" data-i18n="role.autonomo_sub">Facturación AEAT, gastos y equipo</div>
-                                </button>
-                                <button type="button" role="radio" aria-checked="false" data-signup-role="empleado"
-                                        class="signup-role-card text-left p-3 rounded-xl border border-gray-200 bg-gray-50 hover:border-blue-500 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                    <div class="text-sm font-extrabold text-gray-900" data-i18n="role.employee_short">Empleado</div>
-                                    <div class="text-xs text-gray-500 mt-0.5 leading-snug" data-i18n="role.employee_sub">Control horario y código NET</div>
-                                </button>
-                            </div>
-                            <div id="signup-role-note" class="hidden mt-2.5 p-3 rounded-xl border text-xs font-semibold leading-relaxed"></div>
-                        </div>
-
-                        <div>
-                            <label for="full-name" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="auth.full_name_label">Nombre completo</label>
-                            <input type="text" id="full-name" name="fullName" autocomplete="name"
-                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all"
-                                   placeholder="Ej. Laura García" data-i18n-placeholder="auth.full_name_placeholder" maxlength="120">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="auth.email_label">Correo electrónico</label>
-                        <input type="email" id="email" name="email" required autocomplete="email"
-                               class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all"
-                               placeholder="tu@email.com" data-i18n-placeholder="auth.email_placeholder" maxlength="254">
-                    </div>
-                    <div>
-                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-1" data-i18n="auth.password_label">Contraseña</label>
-                        <div class="relative">
-                            <input type="password" id="password" name="password" required autocomplete="current-password"
-                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all pr-12"
-                                   placeholder="••••••••" maxlength="128">
-                            <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none" aria-label="Mostrar/Ocultar contraseña" data-i18n-aria="auth.toggle_password_aria">
-                                <svg id="eye-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                </svg>
-                                <svg id="eye-slash-icon" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.978 9.978 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                                </svg>
-                            </button>
-                        </div>
-                        <div id="forgot-password-container" class="mt-2 text-right">
-                            <button type="button" id="forgot-password-btn" class="text-sm font-semibold text-brand hover:text-brand-dark transition-colors" data-i18n="auth.forgot_password">¿Olvidaste tu contraseña?</button>
-                        </div>
-                    </div>
-                    
-                    <div id="auth-error" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-lg font-medium" role="alert" aria-live="polite"></div>
-                    <div id="auth-success" class="hidden bg-green-50 text-green-700 text-sm p-3 rounded-lg font-medium" role="status" aria-live="polite"></div>
-
-                    <div class="flex items-start space-x-2 mt-4 mb-2">
-                        <input type="checkbox" id="terms-checkbox" class="w-4 h-4 mt-0.5 text-brand rounded focus:ring-brand border-gray-300 cursor-pointer">
-                        <label for="terms-checkbox" class="text-xs text-gray-600 cursor-pointer leading-tight">
-                            <span data-i18n="auth.terms_prefix">He leído y acepto los </span><a href="/terminos" target="_blank" rel="noopener noreferrer" id="link-terms" class="text-brand underline font-semibold" data-i18n="auth.terms_link">Términos del Servicio</a><span data-i18n="auth.terms_middle"> y la </span><a href="/privacidad" target="_blank" rel="noopener noreferrer" id="link-privacy" class="text-brand underline font-semibold" data-i18n="auth.privacy_link">Política de Privacidad</a><span data-i18n="auth.terms_suffix">.</span>
-                        </label>
-                    </div>
-
-                    <button type="submit" id="login-btn" class="w-full bg-brand hover:bg-brandHover text-white font-bold py-3 px-4 rounded-lg transition-colors flex justify-center items-center" data-i18n="common.continue">
-                        Continuar
-                    </button>
-                </form>
-
-                <!-- Google fuera del form pero DENTRO de la tarjeta -->
-                <button type="button" id="google-login-btn" class="w-full bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold py-3 px-4 rounded-lg transition-colors flex justify-center items-center mt-3">
-                    <svg class="w-5 h-5 mr-3" viewBox="0 0 48 48" aria-hidden="true">
-                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.7 17.74 9.5 24 9.5z"/>
-                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                    </svg>
-                    <span id="google-login-text" data-i18n="auth.continue_google">Continuar con Google</span>
-                </button>
-
-                <div class="mt-6 text-center text-sm">
-                    <span id="auth-switch-text" class="text-gray-600" data-i18n="auth.no_account">¿No tienes cuenta?</span>
-                    <button type="button" id="toggle-auth-mode" class="text-brand font-bold hover:underline ml-1" data-i18n="auth.sign_up_action">Regístrate</button>
+                <div class="flex justify-center mb-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <svg class="w-3.5 h-3.5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        <span data-i18n="auth.qr_badge">ACCESO SEGURO VÍA NETTO APP®</span>
+                    </span>
                 </div>
 
-                <p class="text-center text-xs text-gray-400 mt-4 px-2" data-i18n="auth.same_account_hint">
-                    Usa la misma cuenta si ya estás registrado en la app móvil de Netto App®.
+                <h2 id="auth-title" class="text-2xl font-extrabold text-center text-gray-900 mb-2" data-i18n="auth.qr_title">Inicia sesión con tu móvil</h2>
+                <p class="text-sm text-gray-500 text-center leading-relaxed mb-6" data-i18n="auth.qr_subtitle">
+                    Abre Netto App® en tu teléfono, ve a Menú o Perfil → Acceso Web y escanea el código QR o introduce la clave temporal.
+                </p>
+
+                <!-- Contenedor QR Local -->
+                <div class="relative mx-auto w-56 h-56 rounded-2xl border-2 border-gray-200 bg-white p-3 flex items-center justify-center shadow-inner">
+                    <div id="qr-loading" class="flex flex-col items-center justify-center text-center">
+                        <svg class="animate-spin h-8 w-8 text-brand mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        <span class="text-xs font-semibold text-gray-500" data-i18n="auth.qr_generating">Generando código seguro...</span>
+                    </div>
+
+                    <div id="qr-svg-wrap" class="hidden w-full h-full flex items-center justify-center" aria-label="Código QR de acceso" data-i18n-aria="auth.qr_aria"></div>
+
+                    <!-- Overlay de caducado / rechazado -->
+                    <div id="qr-expired-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                        <p id="qr-overlay-msg" class="text-sm font-bold text-gray-900 mb-3" data-i18n="auth.qr_expired_msg">El código ha caducado</p>
+                        <button type="button" id="qr-overlay-refresh-btn"
+                                class="bg-brand hover:bg-brandHover text-white text-xs font-extrabold py-2.5 px-4 rounded-xl shadow transition-colors"
+                                data-i18n="auth.qr_new_code_btn">
+                            Generar nuevo código
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Temporizador + Regenerar -->
+                <div class="mt-3 flex items-center justify-center gap-3 text-xs text-gray-500">
+                    <span><span data-i18n="auth.qr_expires_in">Caduca en</span> <strong id="qr-countdown" class="font-mono text-gray-800">03:00</strong></span>
+                    <span aria-hidden="true">•</span>
+                    <button type="button" id="qr-regenerate-btn" class="text-brand font-bold hover:underline" data-i18n="auth.qr_refresh_link">
+                        Actualizar QR
+                    </button>
+                </div>
+
+                <!-- Número de control anti-phishing (estilo Cl@ve) -->
+                <div id="qr-pin-box" class="mt-5 bg-emerald-50/80 border border-emerald-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="text-left">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800" data-i18n="auth.qr_pin_label">Número de control</div>
+                        <div class="text-[11px] text-emerald-700 leading-snug mt-0.5" data-i18n="auth.qr_pin_hint">Comprueba que este número coincide en tu móvil antes de autorizar.</div>
+                    </div>
+                    <div id="qr-pin-value" class="flex-shrink-0 w-12 h-12 rounded-xl bg-white border border-emerald-300 flex items-center justify-center font-mono text-xl font-black text-emerald-800 shadow-sm">--</div>
+                </div>
+
+                <!-- Clave temporal para mismo dispositivo (iPhone / Android) -->
+                <div class="mt-4 bg-gray-50 border border-gray-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold text-gray-600 mb-2" data-i18n="auth.qr_same_device_label">¿Estás en el navegador de tu móvil? Usa esta clave:</div>
+                    <div class="flex items-center justify-between gap-2 bg-white border border-gray-200 rounded-xl px-3.5 py-2.5">
+                        <span id="qr-short-code" class="font-mono text-base font-black tracking-widest text-gray-900 select-all">---- ----</span>
+                        <button type="button" id="qr-copy-code-btn"
+                                class="flex-shrink-0 text-xs font-extrabold bg-gray-900 hover:bg-gray-800 text-white px-3 py-2 rounded-lg transition-colors"
+                                data-i18n="common.copy">
+                            Copiar
+                        </button>
+                    </div>
+                    <p id="qr-copy-feedback" class="hidden text-xs text-emerald-600 font-semibold mt-1.5"></p>
+                </div>
+
+                <div id="auth-error" class="hidden mt-4 bg-red-50 text-red-600 text-sm p-3 rounded-xl font-medium text-center" role="alert" aria-live="polite"></div>
+                <div id="auth-success" class="hidden mt-4 bg-green-50 text-green-700 text-sm p-3 rounded-xl font-medium text-center" role="status" aria-live="polite"></div>
+
+                <!-- Pasos rápidos -->
+                <ol class="mt-5 space-y-1.5 text-xs text-gray-500 list-decimal list-inside bg-gray-50/60 rounded-xl p-3.5 border border-gray-100">
+                    <li data-i18n="auth.qr_step1">Abre Netto App® con tu sesión iniciada.</li>
+                    <li data-i18n="auth.qr_step2">Toca Menú (☰) o Perfil → Acceso Web (QR / Clave).</li>
+                    <li data-i18n="auth.qr_step3">Escanea el QR o pega la clave y confirma el número de control.</li>
+                </ol>
+
+                <p class="text-center text-xs text-gray-400 mt-5 px-1 leading-relaxed">
+                    <span data-i18n="auth.qr_no_account_hint">¿Aún no tienes cuenta? Descarga Netto App® en iOS o Android para registrarte.</span>
+                </p>
+
+                <p class="text-center text-[11px] text-gray-400 mt-3 leading-tight">
+                    <span data-i18n="auth.qr_legal_prefix">Al iniciar sesión aceptas los </span><a href="/terminos" target="_blank" rel="noopener noreferrer" id="link-terms" class="text-brand underline font-semibold" data-i18n="auth.terms_link">Términos del Servicio</a><span data-i18n="auth.terms_middle"> y la </span><a href="/privacidad" target="_blank" rel="noopener noreferrer" id="link-privacy" class="text-brand underline font-semibold" data-i18n="auth.privacy_link">Política de Privacidad</a><span data-i18n="auth.terms_suffix">.</span>
                 </p>
             </div>
         </div>
@@ -637,6 +640,28 @@
                 'auth.signup_success_autonomo': '✅ ¡Cuenta creada! Revisa tu correo para confirmar tu email y luego vuelve aquí para iniciar sesión.',
                 'auth.err_connection': 'Error de conexión. Por favor, inténtalo de nuevo.',
                 'auth.err_google': 'Error al iniciar sesión con Google. Comprueba tu conexión o inténtalo de nuevo.',
+                'auth.qr_badge': 'ACCESO SEGURO VÍA NETTO APP®',
+                'auth.qr_title': 'Inicia sesión con tu móvil',
+                'auth.qr_subtitle': 'Abre Netto App® en tu teléfono, ve a Menú o Perfil → Acceso Web y escanea el código QR o introduce la clave temporal.',
+                'auth.qr_generating': 'Generando código seguro...',
+                'auth.qr_aria': 'Código QR de inicio de sesión seguro',
+                'auth.qr_expired_msg': 'El código ha caducado',
+                'auth.qr_rejected_msg': 'Solicitud rechazada desde tu móvil',
+                'auth.qr_new_code_btn': 'Generar nuevo código',
+                'auth.qr_expires_in': 'Caduca en',
+                'auth.qr_refresh_link': 'Actualizar QR',
+                'auth.qr_pin_label': 'Número de control',
+                'auth.qr_pin_hint': 'Comprueba que este número coincide en tu móvil antes de autorizar.',
+                'auth.qr_same_device_label': '¿Estás en el navegador de tu móvil? Usa esta clave:',
+                'auth.qr_code_copied': '✅ Clave copiada. Ábrela en Netto App® → Acceso Web.',
+                'auth.qr_code_copy_manual': 'Copia manualmente la clave mostrada arriba.',
+                'auth.qr_step1': 'Abre Netto App® con tu sesión iniciada.',
+                'auth.qr_step2': 'Toca Menú (☰) o Perfil → Acceso Web (QR / Clave).',
+                'auth.qr_step3': 'Escanea el QR o pega la clave y confirma el número de control.',
+                'auth.qr_no_account_hint': '¿Aún no tienes cuenta? Descarga Netto App® en iOS o Android para registrarte.',
+                'auth.qr_legal_prefix': 'Al iniciar sesión aceptas los ',
+                'auth.qr_approved_opening': '✅ Acceso autorizado desde Netto App®. Abriendo tu cuenta...',
+                'auth.qr_verify_error': 'No se pudo completar el inicio de sesión. Genera un nuevo código e inténtalo de nuevo.',
                 'role.question': '¿Cómo vas a usar Netto App®?',
                 'role.autonomo_short': 'Autónomo / Empresa',
                 'role.autonomo_sub': 'Facturación AEAT, gastos y equipo',
@@ -827,6 +852,28 @@
                 'auth.signup_success_autonomo': '✅ Account created! Check your inbox to confirm your email and then return here to sign in.',
                 'auth.err_connection': 'Connection error. Please try again.',
                 'auth.err_google': 'Error signing in with Google. Check your connection or try again.',
+                'auth.qr_badge': 'SECURE ACCESS VIA NETTO APP®',
+                'auth.qr_title': 'Sign in with your phone',
+                'auth.qr_subtitle': 'Open Netto App® on your phone, go to Menu or Profile → Web Access, and scan the QR code or enter the temporary key.',
+                'auth.qr_generating': 'Generating secure code...',
+                'auth.qr_aria': 'Secure sign-in QR code',
+                'auth.qr_expired_msg': 'Code has expired',
+                'auth.qr_rejected_msg': 'Request rejected from your phone',
+                'auth.qr_new_code_btn': 'Generate new code',
+                'auth.qr_expires_in': 'Expires in',
+                'auth.qr_refresh_link': 'Refresh QR',
+                'auth.qr_pin_label': 'Security check number',
+                'auth.qr_pin_hint': 'Verify this exact number matches on your phone before approving.',
+                'auth.qr_same_device_label': 'On your phone browser? Copy this temporary key:',
+                'auth.qr_code_copied': '✅ Key copied. Paste it in Netto App® → Web Access.',
+                'auth.qr_code_copy_manual': 'Manually copy the key shown above.',
+                'auth.qr_step1': 'Open Netto App® where you are signed in.',
+                'auth.qr_step2': 'Tap Menu (☰) or Profile → Web Access (QR / Key).',
+                'auth.qr_step3': 'Scan the QR or paste the key and confirm the security number.',
+                'auth.qr_no_account_hint': 'New to Netto? Download Netto App® on iOS or Android to create your account.',
+                'auth.qr_legal_prefix': 'By signing in you accept the ',
+                'auth.qr_approved_opening': '✅ Access approved from Netto App®. Opening your account...',
+                'auth.qr_verify_error': 'Could not complete sign-in. Please generate a new code and try again.',
                 'role.question': 'How will you use Netto App®?',
                 'role.autonomo_short': 'Freelancer / Company',
                 'role.autonomo_sub': 'AEAT invoicing, expenses & team',
@@ -1132,11 +1179,14 @@
 
         function updateAuthModeLabels() {
             const titleEl = document.getElementById('auth-title');
-            const switchTextEl = document.getElementById('auth-switch-text');
-            const toggleBtnEl = document.getElementById('toggle-auth-mode');
-            if (titleEl) titleEl.textContent = isSignUpMode ? tr('auth.signup_title') : tr('auth.login_title');
-            if (switchTextEl) switchTextEl.textContent = isSignUpMode ? tr('auth.has_account') : tr('auth.no_account');
-            if (toggleBtnEl) toggleBtnEl.textContent = isSignUpMode ? tr('auth.sign_in_action') : tr('auth.sign_up_action');
+            if (titleEl) titleEl.textContent = tr('auth.qr_title');
+            if (qrOverlayReason === 'expired') {
+                const msgEl = document.getElementById('qr-overlay-msg');
+                if (msgEl) msgEl.textContent = tr('auth.qr_expired_msg');
+            } else if (qrOverlayReason === 'rejected') {
+                const msgEl = document.getElementById('qr-overlay-msg');
+                if (msgEl) msgEl.textContent = tr('auth.qr_rejected_msg');
+            }
         }
 
         function initSupabase() {
@@ -1304,8 +1354,10 @@
                     currentUser = null;
                     currentWorkspace = null;
                     showView('auth');
+                    void startWebQrChallenge();
                     return;
                 }
+                stopWebQrFlow();
 
                 currentUser = session.user;
                 updateUserEmailDisplays(currentUser.email || '');
@@ -1358,6 +1410,7 @@
                         currentUser = null;
                         currentWorkspace = null;
                         showView('auth');
+                        void startWebQrChallenge();
                         return;
                     }
                 } catch {}
@@ -1759,210 +1812,266 @@
             });
         });
 
-        document.getElementById('toggle-auth-mode').addEventListener('click', () => {
-            isSignUpMode = !isSignUpMode;
-            clearAuthMessages();
-            setSignupRole(null);
-            const fullNameInput = document.getElementById('full-name');
-            if (fullNameInput && !isSignUpMode) fullNameInput.value = '';
-
-            updateAuthModeLabels();
-
-            const signupFields = document.getElementById('signup-only-fields');
-            const passwordInput = document.getElementById('password');
-            if (isSignUpMode) {
-                if (signupFields) signupFields.classList.remove('hidden');
-                if (passwordInput) passwordInput.setAttribute('autocomplete', 'new-password');
-                document.getElementById('forgot-password-container').classList.add('hidden');
-            } else {
-                if (signupFields) signupFields.classList.add('hidden');
-                if (passwordInput) passwordInput.setAttribute('autocomplete', 'current-password');
-                document.getElementById('forgot-password-container').classList.remove('hidden');
-            }
-        });
-
-        document.getElementById('forgot-password-btn').addEventListener('click', async () => {
-            const email = document.getElementById('email').value.trim();
-            if (!email) {
-                showAuthError(tr('auth.err_enter_email_reset'));
-                return;
-            }
-            clearAuthMessages();
-            document.getElementById('login-btn').disabled = true;
-            try {
-                const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
-                if (error) throw error;
-                showAuthSuccess(tr('auth.reset_sent'));
-            } catch (error) {
-                showAuthError(tr('auth.reset_failed'));
-            } finally {
-                document.getElementById('login-btn').disabled = false;
-            }
-        });
-
-        document.getElementById('toggle-password').addEventListener('click', () => {
-            const passwordInput = document.getElementById('password');
-            const eyeIcon = document.getElementById('eye-icon');
-            const eyeSlashIcon = document.getElementById('eye-slash-icon');
-
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                eyeIcon.classList.add('hidden');
-                eyeSlashIcon.classList.remove('hidden');
-            } else {
-                passwordInput.type = 'password';
-                eyeIcon.classList.remove('hidden');
-                eyeSlashIcon.classList.add('hidden');
-            }
-        });
-
         // ==========================================
-        // AUTH: Login / Registro
+        // AUTH: Acceso exclusivo vía Netto App® (QR + Clave Temporal tipo Cl@ve)
         // ==========================================
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('login-btn');
+        // SEGURIDAD: browser_secret solo vive en este closure en RAM (jamás en window ni localStorage/sessionStorage).
+        let qrChallengeState = null;
+        let qrPollTimer = null;
+        let qrCountdownTimer = null;
+        let qrPollInFlight = false;
+        let qrCreateInFlight = false;
+        let qrOverlayReason = null;
 
-            if (authCooldown) {
-                showAuthError(tr('auth.err_wait'));
-                return;
+        function stopWebQrFlow() {
+            qrChallengeState = null;
+            qrPollInFlight = false;
+            if (qrPollTimer) {
+                clearInterval(qrPollTimer);
+                qrPollTimer = null;
+            }
+            if (qrCountdownTimer) {
+                clearInterval(qrCountdownTimer);
+                qrCountdownTimer = null;
+            }
+        }
+
+        function renderLocalQrSvg(payload) {
+            const wrap = document.getElementById('qr-svg-wrap');
+            if (!wrap) return false;
+            wrap.replaceChildren();
+
+            if (typeof window.qrcode !== 'function') {
+                return false;
             }
 
-            if (!document.getElementById('terms-checkbox').checked) {
-                showAuthError(tr('auth.err_accept_terms'));
-                return;
-            }
+            const qr = window.qrcode(0, 'M');
+            qr.addData(payload);
+            qr.make();
 
-            const email = document.getElementById('email').value.trim().toLowerCase();
-            const password = document.getElementById('password').value;
-            const fullNameInput = document.getElementById('full-name');
-            const fullName = fullNameInput ? fullNameInput.value.trim() : '';
+            const count = qr.getModuleCount();
+            const margin = 2;
+            const total = count + margin * 2;
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', `0 0 ${total} ${total}`);
+            svg.setAttribute('width', '188');
+            svg.setAttribute('height', '188');
+            svg.setAttribute('shape-rendering', 'crispEdges');
 
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                showAuthError(tr('auth.err_valid_email'));
-                return;
-            }
+            const bg = document.createElementNS(ns, 'rect');
+            bg.setAttribute('width', String(total));
+            bg.setAttribute('height', String(total));
+            bg.setAttribute('fill', '#ffffff');
+            svg.appendChild(bg);
 
-            if (isSignUpMode && selectedSignupRole !== 'autonomo' && selectedSignupRole !== 'empleado') {
-                showAuthError(tr('auth.err_choose_role'));
-                return;
-            }
-
-            if (isSignUpMode && !fullName) {
-                showAuthError(tr('auth.err_full_name'));
-                return;
-            }
-
-            if (!isSignUpMode && !password) {
-                showAuthError(tr('auth.err_enter_password'));
-                return;
-            }
-
-            // Validación de contraseña en registro
-            if (isSignUpMode && password.length < 8) {
-                showAuthError(tr('auth.err_password_min'));
-                return;
-            }
-
-            // Cooldown de 3 segundos entre intentos
-            authCooldown = true;
-            setTimeout(() => { authCooldown = false; }, 3000);
-
-            btn.disabled = true;
-            btn.textContent = tr('common.loading');
-            clearAuthMessages();
-
-            try {
-                let result;
-                if (isSignUpMode) {
-                    let deviceId = localStorage.getItem('netto_device_id');
-                    if (!deviceId) {
-                        deviceId = crypto.randomUUID();
-                        localStorage.setItem('netto_device_id', deviceId);
+            let pathD = '';
+            for (let r = 0; r < count; r++) {
+                for (let c = 0; c < count; c++) {
+                    if (qr.isDark(r, c)) {
+                        pathD += `M${c + margin},${r + margin}h1v1h-1z`;
                     }
-                    result = await supabaseClient.auth.signUp({
-                        email,
-                        password,
-                        options: {
-                            data: {
-                                full_name: fullName,
-                                device_id: deviceId,
-                                account_mode: selectedSignupRole
-                            }
-                        }
-                    });
-                } else {
-                    result = await supabaseClient.auth.signInWithPassword({ email, password });
+                }
+            }
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', pathD);
+            path.setAttribute('fill', '#0f172a');
+            svg.appendChild(path);
+
+            wrap.appendChild(svg);
+            return true;
+        }
+
+        function showQrExpiredOverlay(reason) {
+            qrOverlayReason = reason;
+            stopWebQrFlow();
+            const overlay = document.getElementById('qr-expired-overlay');
+            const msgEl = document.getElementById('qr-overlay-msg');
+            const countdownEl = document.getElementById('qr-countdown');
+            if (msgEl) {
+                msgEl.textContent = reason === 'rejected' ? tr('auth.qr_rejected_msg') : tr('auth.qr_expired_msg');
+            }
+            if (countdownEl && reason === 'expired') {
+                countdownEl.textContent = '00:00';
+            }
+            if (overlay) overlay.classList.remove('hidden');
+        }
+
+        function updateQrCountdownDisplay() {
+            if (!qrChallengeState) return;
+            const remainingSec = Math.max(0, Math.ceil((qrChallengeState.expiresAtMs - Date.now()) / 1000));
+            const mins = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+            const secs = String(remainingSec % 60).padStart(2, '0');
+            const el = document.getElementById('qr-countdown');
+            if (el) el.textContent = `${mins}:${secs}`;
+            if (remainingSec <= 0) {
+                showQrExpiredOverlay('expired');
+            }
+        }
+
+        async function pollWebQrChallenge() {
+            if (!qrChallengeState || qrPollInFlight || document.hidden) return;
+            if (Date.now() >= qrChallengeState.expiresAtMs) {
+                showQrExpiredOverlay('expired');
+                return;
+            }
+
+            qrPollInFlight = true;
+            const snapshot = qrChallengeState;
+            try {
+                const res = await fetch(`${CONFIG.supabaseUrl}/functions/v1/web-qr-auth`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': CONFIG.supabaseAnonKey
+                    },
+                    body: JSON.stringify({
+                        action: 'poll',
+                        challenge_id: snapshot.id,
+                        browser_secret: snapshot.browserSecret
+                    })
+                });
+
+                if (!qrChallengeState || qrChallengeState.id !== snapshot.id) return;
+
+                if (res.status === 410 || res.status === 404) {
+                    showQrExpiredOverlay('expired');
+                    return;
                 }
 
-                const { data, error } = result;
+                const payload = await res.json().catch(() => null);
+                const status = payload?.data?.status;
 
-                if (error) {
-                    let errMsg = error.message;
-                    if (errMsg.includes('already registered')) errMsg = tr('auth.err_already_registered');
-                    if (errMsg.includes('rate limit')) errMsg = tr('auth.err_rate_limit');
-                    
-                    showAuthError(isSignUpMode ? errMsg : tr('auth.err_bad_credentials'));
-                    btn.disabled = false;
-                    btn.textContent = tr('common.continue');
-                } else if (isSignUpMode && !data.session) {
-                    // Email de confirmación enviado
-                    const successMsg = selectedSignupRole === 'empleado'
-                        ? tr('auth.signup_success_employee')
-                        : tr('auth.signup_success_autonomo');
-                    showAuthSuccess(successMsg);
-                    btn.disabled = false;
-                    btn.textContent = tr('common.continue');
-                } else {
-                    btn.disabled = false;
-                    btn.textContent = tr('common.continue');
+                if (status === 'expired') {
+                    showQrExpiredOverlay('expired');
+                    return;
+                }
+                if (status === 'rejected') {
+                    showQrExpiredOverlay('rejected');
+                    return;
+                }
+                if (status === 'approved' && payload?.data?.token_hash) {
+                    stopWebQrFlow();
+                    showAuthSuccess(tr('auth.qr_approved_opening'));
+
+                    const { error: otpErr } = await supabaseClient.auth.verifyOtp({
+                        token_hash: payload.data.token_hash,
+                        type: payload.data.verification_type || 'magiclink'
+                    });
+
+                    if (otpErr) {
+                        console.error('[web-qr-auth] verifyOtp error:', otpErr.message);
+                        showAuthError(tr('auth.qr_verify_error'));
+                        showQrExpiredOverlay('expired');
+                        return;
+                    }
+
+                    clearAuthMessages();
                     await init();
                 }
-            } catch (err) {
-                showAuthError(tr('auth.err_connection'));
-                btn.disabled = false;
-                btn.textContent = tr('common.continue');
+            } catch {
+                // Fallo puntual de red en un ciclo de poll: reintentará en el siguiente intervalo
+            } finally {
+                qrPollInFlight = false;
             }
-        });
+        }
 
-        // ==========================================
-        // AUTH: Google OAuth
-        // ==========================================
-        document.getElementById('google-login-btn').addEventListener('click', async () => {
-            if (!document.getElementById('terms-checkbox').checked) {
-                showAuthError(tr('auth.err_accept_terms'));
-                return;
-            }
-
-            const btn = document.getElementById('google-login-btn');
-            const labelSpan = document.getElementById('google-login-text');
-            btn.disabled = true;
-            if (labelSpan) labelSpan.textContent = tr('common.loading');
+        async function startWebQrChallenge() {
+            if (qrCreateInFlight) return;
+            qrCreateInFlight = true;
+            stopWebQrFlow();
+            qrOverlayReason = null;
             clearAuthMessages();
 
+            const loadingEl = document.getElementById('qr-loading');
+            const svgWrap = document.getElementById('qr-svg-wrap');
+            const overlay = document.getElementById('qr-expired-overlay');
+            const pinEl = document.getElementById('qr-pin-value');
+            const codeEl = document.getElementById('qr-short-code');
+            const countdownEl = document.getElementById('qr-countdown');
+            const copyFeedback = document.getElementById('qr-copy-feedback');
+
+            if (overlay) overlay.classList.add('hidden');
+            if (svgWrap) svgWrap.classList.add('hidden');
+            if (loadingEl) loadingEl.classList.remove('hidden');
+            if (pinEl) pinEl.textContent = '--';
+            if (codeEl) codeEl.textContent = '---- ----';
+            if (countdownEl) countdownEl.textContent = '03:00';
+            if (copyFeedback) copyFeedback.classList.add('hidden');
+
             try {
-                // Generar device_id si es modo registro y guardarlo en localStorage
-                if (isSignUpMode) {
-                    let deviceId = localStorage.getItem('netto_device_id');
-                    if (!deviceId) {
-                        deviceId = crypto.randomUUID();
-                        localStorage.setItem('netto_device_id', deviceId);
-                    }
+                const res = await fetch(`${CONFIG.supabaseUrl}/functions/v1/web-qr-auth`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'apikey': CONFIG.supabaseAnonKey
+                    },
+                    body: JSON.stringify({ action: 'create' })
+                });
+
+                const jsonRes = await res.json().catch(() => null);
+                const data = jsonRes?.data;
+
+                if (!res.ok || !data?.challenge_id || !data?.browser_secret || !data?.qr_payload) {
+                    const isRateLimit = res.status === 429;
+                    showAuthError(isRateLimit ? tr('auth.err_rate_limit') : tr('auth.err_connection'));
+                    showQrExpiredOverlay('expired');
+                    return;
                 }
 
-                const currentUrl = window.location.href.split('#')[0].split('?')[0];
-                const redirectOptions = currentUrl.startsWith('http') ? { redirectTo: currentUrl } : {};
+                const expiresAtMs = new Date(data.expires_at).getTime();
+                qrChallengeState = {
+                    id: data.challenge_id,
+                    browserSecret: data.browser_secret,
+                    shortCode: data.short_code || '',
+                    expiresAtMs: Number.isFinite(expiresAtMs) ? expiresAtMs : (Date.now() + 180000)
+                };
 
-                const { error } = await supabaseClient.auth.signInWithOAuth({
-                    provider: 'google',
-                    options: redirectOptions
-                });
-                if (error) throw error;
-            } catch (err) {
-                console.error('Google OAuth Error:', err);
-                showAuthError(tr('auth.err_google'));
-                btn.disabled = false;
-                if (labelSpan) labelSpan.textContent = tr('auth.continue_google');
+                if (pinEl) pinEl.textContent = data.verification_pin || '--';
+                if (codeEl) codeEl.textContent = data.short_code || '---- ----';
+
+                const rendered = renderLocalQrSvg(data.qr_payload);
+                if (loadingEl) loadingEl.classList.add('hidden');
+                if (svgWrap && rendered) svgWrap.classList.remove('hidden');
+
+                updateQrCountdownDisplay();
+                qrCountdownTimer = setInterval(updateQrCountdownDisplay, 1000);
+                qrPollTimer = setInterval(pollWebQrChallenge, 2500);
+            } catch {
+                showAuthError(tr('auth.err_connection'));
+                showQrExpiredOverlay('expired');
+            } finally {
+                qrCreateInFlight = false;
+            }
+        }
+
+        document.getElementById('qr-regenerate-btn').addEventListener('click', () => {
+            void startWebQrChallenge();
+        });
+        document.getElementById('qr-overlay-refresh-btn').addEventListener('click', () => {
+            void startWebQrChallenge();
+        });
+        document.getElementById('qr-copy-code-btn').addEventListener('click', async () => {
+            const feedbackEl = document.getElementById('qr-copy-feedback');
+            const code = qrChallengeState?.shortCode || '';
+            if (!code) return;
+            try {
+                await navigator.clipboard.writeText(code);
+                if (feedbackEl) {
+                    feedbackEl.textContent = tr('auth.qr_code_copied');
+                    feedbackEl.classList.remove('hidden');
+                }
+            } catch {
+                if (feedbackEl) {
+                    feedbackEl.textContent = tr('auth.qr_code_copy_manual');
+                    feedbackEl.classList.remove('hidden');
+                }
+            }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && qrChallengeState) {
+                updateQrCountdownDisplay();
+                void pollWebQrChallenge();
             }
         });
 
