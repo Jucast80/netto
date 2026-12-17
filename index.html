@@ -1342,8 +1342,66 @@
         }
 
         // ==========================================
-        // INIT
+        // INIT & WATCHDOG DE SESIÓN WEB INDEPENDIENTE
         // ==========================================
+        let webSessionWatchdogTimer = null;
+        let webSessionCheckInFlight = false;
+
+        function detectLocalBrowserLabel() {
+            const ua = navigator.userAgent || '';
+            let browser = 'Web';
+            if (/Edg\//i.test(ua)) browser = 'Edge';
+            else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+            else if (/Chrome\/|CriOS\//i.test(ua)) browser = 'Chrome';
+            else if (/Firefox\/|FxiOS\//i.test(ua)) browser = 'Firefox';
+            else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+            let os = 'Web';
+            if (/iPhone/i.test(ua)) os = 'iPhone';
+            else if (/iPad/i.test(ua)) os = 'iPad';
+            else if (/Android/i.test(ua)) os = 'Android';
+            else if (/Mac OS X|Macintosh/i.test(ua)) os = 'macOS';
+            else if (/Windows/i.test(ua)) os = 'Windows';
+            else if (/Linux/i.test(ua)) os = 'Linux';
+
+            return `${browser} · ${os}`;
+        }
+
+        function stopWebSessionWatchdog() {
+            if (webSessionWatchdogTimer) {
+                clearInterval(webSessionWatchdogTimer);
+                webSessionWatchdogTimer = null;
+            }
+            webSessionCheckInFlight = false;
+        }
+
+        async function verifyWebSessionStillActive() {
+            if (!supabaseClient || !currentUser || webSessionCheckInFlight || document.hidden) return;
+            webSessionCheckInFlight = true;
+            try {
+                const { data, error } = await supabaseClient.rpc('rpc_is_my_session_active');
+                if (!error && data === false) {
+                    stopWebSessionWatchdog();
+                    await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+                    currentUser = null;
+                    currentWorkspace = null;
+                    showView('auth');
+                    void startWebQrChallenge();
+                }
+            } catch {
+                // Fallo puntual de red: no desconectar por ruido transitorio
+            } finally {
+                webSessionCheckInFlight = false;
+            }
+        }
+
+        function startWebSessionWatchdog() {
+            stopWebSessionWatchdog();
+            webSessionWatchdogTimer = setInterval(() => {
+                void verifyWebSessionStillActive();
+            }, 12000);
+        }
+
         async function init() {
             if (!supabaseClient) return;
             showView('loading');
@@ -1351,13 +1409,31 @@
                 const { data: { session }, error } = await supabaseClient.auth.getSession();
                 if (error) throw error;
                 if (!session) {
+                    stopWebSessionWatchdog();
                     currentUser = null;
                     currentWorkspace = null;
                     showView('auth');
                     void startWebQrChallenge();
                     return;
                 }
+
+                // Comprobar si la sesión web fue cerrada remotamente desde Netto App®
+                const activeCheck = await supabaseClient.rpc('rpc_is_my_session_active');
+                if (!activeCheck.error && activeCheck.data === false) {
+                    stopWebSessionWatchdog();
+                    await supabaseClient.auth.signOut({ scope: 'local' }).catch(() => {});
+                    currentUser = null;
+                    currentWorkspace = null;
+                    showView('auth');
+                    void startWebQrChallenge();
+                    return;
+                }
+
                 stopWebQrFlow();
+                void supabaseClient.rpc('rpc_register_web_session', {
+                    p_browser_label: detectLocalBrowserLabel()
+                });
+                startWebSessionWatchdog();
 
                 currentUser = session.user;
                 updateUserEmailDisplays(currentUser.email || '');
@@ -2072,6 +2148,8 @@
             if (!document.hidden && qrChallengeState) {
                 updateQrCountdownDisplay();
                 void pollWebQrChallenge();
+            } else if (!document.hidden && currentUser) {
+                void verifyWebSessionStillActive();
             }
         });
 
@@ -2108,11 +2186,13 @@
         document.getElementById('toggle-annual').addEventListener('click', () => setToggle(true));
 
         // ==========================================
-        // CONFIRMACIÓN DE ROL, VISTA EMPLEADO Y LOGOUT
+        // CONFIRMACIÓN DE ROL, VISTA EMPLEADO Y LOGOUT (SOLO SESIÓN LOCAL WEB)
         // ==========================================
         async function handleSignOut() {
+            stopWebSessionWatchdog();
             try {
-                await supabaseClient.auth.signOut();
+                // CRÍTICO: scope 'local' cierra SOLO la sesión de este navegador web sin cerrar Netto App® en el móvil
+                await supabaseClient.auth.signOut({ scope: 'local' });
             } catch (e) {
                 console.warn('[signOut] Error:', e?.message || e);
             }
