@@ -301,80 +301,63 @@
         </div>
     </section>
 
-    <!-- ==================== GALERÍA INTERACTIVA CON CAPTURAS REALES ==================== -->
+    <!-- ==================== GALERÍA VISUAL CON LAS 4 CAPTURAS RESTANTES (SIN REPETIR EL HERO) ==================== -->
     <section id="pantallas" class="py-16 sm:py-24 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-brand mb-2" data-i18n="screens.eyebrow">Pantallas reales de Netto App®</span>
                 <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-ink mb-3" data-i18n="screens.title">Así se ve tu negocio cuando todo está conectado</h2>
-                <p class="text-slate-600 text-sm sm:text-base" data-i18n="screens.subtitle">Explora cómo funciona cada módulo real de la aplicación en tu iPhone o Android.</p>
+                <p class="text-slate-600 text-sm sm:text-base" data-i18n="screens.subtitle">Desde el ahorro fiscal real de cada ticket hasta la conciliación bancaria, Google Drive y el control horario de tu equipo.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Selector de pantallas -->
-                <div class="lg:col-span-7 space-y-3" id="screen-tabs">
-                    <button type="button" data-screen="inicio" class="screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-brand bg-emerald-50/70 transition-all">
-                        <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-xl bg-brand text-white font-black text-sm flex items-center justify-center shrink-0">01</span>
-                            <div>
-                                <h3 class="font-extrabold text-ink text-base" data-i18n="screens.s1_title">Inicio: Reserva Fiscal y Neto Disponible</h3>
-                                <p class="text-sm text-slate-600 mt-1" data-i18n="screens.s1_desc">Ve al instante cuánto debes reservar para Hacienda este trimestre, cuánto te queda realmente limpio en el bolsillo, tu Radar de Ahorro Fiscal y accesos rápidos para subir facturas o cerrar caja.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button type="button" data-screen="ahorro" class="screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
-                        <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">02</span>
-                            <div>
-                                <h3 class="font-extrabold text-ink text-base" data-i18n="screens.s2_title">Ahorro Fiscal Real por cada Ticket</h3>
-                                <p class="text-sm text-slate-600 mt-1" data-i18n="screens.s2_desc">Cada gasto escaneado desglosa base, IVA y te muestra exactamente cuánto ahorras en IRPF (Mod. 130) e IVA (Mod. 303), junto con el coste real final para ti.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button type="button" data-screen="conciliacion" class="screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
-                        <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">03</span>
-                            <div>
-                                <h3 class="font-extrabold text-ink text-base" data-i18n="screens.s3_title">Conciliación Bancaria IA, Google Drive y Gestoría</h3>
-                                <p class="text-sm text-slate-600 mt-1" data-i18n="screens.s3_desc">Sube tus extractos PDF de banco y tarjeta, recibe alertas de deducciones perdidas, archiva todo en tu propio Google Drive y envía el cierre mensual a tu gestor en un toque.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button type="button" data-screen="fichaje" class="screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
-                        <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">04</span>
-                            <div>
-                                <h3 class="font-extrabold text-ink text-base" data-i18n="screens.s4_title">Entorno Tiempo: Fichaje Legal y Desplazamientos GPS</h3>
-                                <p class="text-sm text-slate-600 mt-1" data-i18n="screens.s4_desc">Cumple el RD-Ley 8/2019 con control de entrada, pausas retribuidas o no retribuidas, salida, modo sin cobertura y cálculo automático de kilómetros y suplementos por zona.</p>
-                            </div>
-                        </div>
-                    </button>
-
-                    <button type="button" data-screen="equipo" class="screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition-all">
-                        <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">05</span>
-                            <div>
-                                <h3 class="font-extrabold text-ink text-base" data-i18n="screens.s5_title">Tu Equipo y Puente Mágico «Horas → Factura»</h3>
-                                <p class="text-sm text-slate-600 mt-1" data-i18n="screens.s5_desc">Invita empleados o colaboradores B2B con un código de 6 caracteres (1 plaza incluida gratis en Plan Pro), gestiona tareas e incidencias y convierte horas trabajadas en factura en 1 clic.</p>
-                            </div>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- Visor iPhone de la captura seleccionada -->
-                <div class="lg:col-span-5 flex flex-col items-center">
-                    <div class="w-[270px] sm:w-[295px] phone-bezel rounded-[42px] bg-ink p-2.5">
-                        <div class="rounded-[34px] overflow-hidden bg-white">
-                            <img id="showcase-img" src="/assets/screens/hero-inicio.jpg" alt="Captura de Netto App" class="w-full h-auto block transition-opacity duration-200" width="443" height="960">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Captura 2: Ahorro Fiscal por Ticket -->
+                <article class="flex flex-col items-center text-center bg-slate-50 rounded-3xl p-5 border border-slate-200/80">
+                    <div class="w-[210px] phone-bezel rounded-[34px] bg-ink p-2 mb-5">
+                        <div class="rounded-[26px] overflow-hidden bg-white">
+                            <img src="/assets/screens/detalle-ahorro.jpg" alt="Detalle de factura con Ahorro Fiscal Estimado en IRPF e IVA y Coste Real" class="w-full h-auto block" loading="lazy" width="443" height="960">
                         </div>
                     </div>
-                    <p id="showcase-caption" class="text-xs font-semibold text-slate-500 mt-4 text-center max-w-xs" data-i18n="screens.s1_caption">
-                        Vista principal de Inicio · Precisión Fiscal y Neto Disponible
-                    </p>
-                </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2" data-i18n="screens.tag_fiscal">Entorno Fiscal</span>
+                    <h3 class="font-extrabold text-ink text-base mb-1.5" data-i18n="screens.s2_title">Ahorro Fiscal Real por Ticket</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="screens.s2_desc">Desglosa base e IVA y te enseña al instante cuánto ahorras en IRPF (Mod. 130) e IVA (Mod. 303), más tu coste real final.</p>
+                </article>
+
+                <!-- Captura 3: Conciliación, Drive y Gestoría -->
+                <article class="flex flex-col items-center text-center bg-slate-50 rounded-3xl p-5 border border-slate-200/80">
+                    <div class="w-[210px] phone-bezel rounded-[34px] bg-ink p-2 mb-5">
+                        <div class="rounded-[26px] overflow-hidden bg-white">
+                            <img src="/assets/screens/cuentas-conciliacion.jpg" alt="Centro de Exportación a Google Drive, Cierre Mensual y Conciliación Bancaria IA" class="w-full h-auto block" loading="lazy" width="443" height="960">
+                        </div>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2" data-i18n="screens.tag_fiscal">Entorno Fiscal</span>
+                    <h3 class="font-extrabold text-ink text-base mb-1.5" data-i18n="screens.s3_title">Banco IA, Drive y Gestoría</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="screens.s3_desc">Sube extractos PDF, detecta deducciones perdidas, archiva en tu Google Drive y envía el cierre mensual a tu gestor.</p>
+                </article>
+
+                <!-- Captura 4: Control Horario + GPS -->
+                <article class="flex flex-col items-center text-center bg-slate-50 rounded-3xl p-5 border border-slate-200/80">
+                    <div class="w-[210px] phone-bezel rounded-[34px] bg-ink p-2 mb-5">
+                        <div class="rounded-[26px] overflow-hidden bg-white">
+                            <img src="/assets/screens/tiempo-fichaje.jpg" alt="Control horario en vivo con pausas retribuidas y cálculo GPS de desplazamientos" class="w-full h-auto block" loading="lazy" width="443" height="960">
+                        </div>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 mb-2" data-i18n="screens.tag_time">Entorno Tiempo</span>
+                    <h3 class="font-extrabold text-ink text-base mb-1.5" data-i18n="screens.s4_title">Fichaje Legal y GPS</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="screens.s4_desc">Cumple el RD-Ley 8/2019 con entrada, pausas, salida, modo sin cobertura y cálculo automático de kilómetros y suplementos.</p>
+                </article>
+
+                <!-- Captura 5: Tu Equipo -->
+                <article class="flex flex-col items-center text-center bg-slate-50 rounded-3xl p-5 border border-slate-200/80">
+                    <div class="w-[210px] phone-bezel rounded-[34px] bg-ink p-2 mb-5">
+                        <div class="rounded-[26px] overflow-hidden bg-white">
+                            <img src="/assets/screens/tiempo-equipo.jpg" alt="Gestión de equipo con 1 plaza Pro incluida gratis y control de horas del mes" class="w-full h-auto block" loading="lazy" width="443" height="960">
+                        </div>
+                    </div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800 mb-2" data-i18n="screens.tag_time">Entorno Tiempo</span>
+                    <h3 class="font-extrabold text-ink text-base mb-1.5" data-i18n="screens.s5_title">Tu Equipo y Horas a Factura</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="screens.s5_desc">Invita empleados con código de 6 caracteres (1 plaza incluida gratis en Pro) y convierte las horas del mes en factura.</p>
+                </article>
             </div>
         </div>
     </section>
@@ -800,14 +783,6 @@
         const SUPABASE_URL = 'https://mjxyncbtlwvnrlbvrpmq.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qeHluY2J0bHd2bnJsYnZycG1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2MjEyMjcsImV4cCI6MjA4ODE5NzIyN30.w2Z715pE3Qggd4-88V-Y3f3X4t-g6R4d9t2U_f_3U_E';
 
-        const SCREENS = {
-          inicio: { src: '/assets/screens/hero-inicio.jpg', captionKey: 'screens.s1_caption' },
-          ahorro: { src: '/assets/screens/detalle-ahorro.jpg', captionKey: 'screens.s2_caption' },
-          conciliacion: { src: '/assets/screens/cuentas-conciliacion.jpg', captionKey: 'screens.s3_caption' },
-          fichaje: { src: '/assets/screens/tiempo-fichaje.jpg', captionKey: 'screens.s4_caption' },
-          equipo: { src: '/assets/screens/tiempo-equipo.jpg', captionKey: 'screens.s5_caption' }
-        };
-
         const TRANSLATIONS = {
           es: {
             page_title: 'Netto App® — Gestión Fiscal con IA, Facturación y Control Horario para Autónomos',
@@ -842,22 +817,17 @@
             'strip.s4_sub': 'Sin contraseñas · QR o Clave',
             'screens.eyebrow': 'Pantallas reales de Netto App®',
             'screens.title': 'Así se ve tu negocio cuando todo está conectado',
-            'screens.subtitle': 'Explora cómo funciona cada módulo real de la aplicación en tu iPhone o Android.',
-            'screens.s1_title': 'Inicio: Reserva Fiscal y Neto Disponible',
-            'screens.s1_desc': 'Ve al instante cuánto debes reservar para Hacienda este trimestre, cuánto te queda realmente limpio en el bolsillo, tu Radar de Ahorro Fiscal y accesos rápidos para subir facturas o cerrar caja.',
-            'screens.s1_caption': 'Vista principal de Inicio · Precisión Fiscal y Neto Disponible',
-            'screens.s2_title': 'Ahorro Fiscal Real por cada Ticket',
-            'screens.s2_desc': 'Cada gasto escaneado desglosa base, IVA y te muestra exactamente cuánto ahorras en IRPF (Mod. 130) e IVA (Mod. 303), junto con el coste real final para ti.',
-            'screens.s2_caption': 'Detalle de movimiento · Ahorro IRPF + IVA y Coste Real',
-            'screens.s3_title': 'Conciliación Bancaria IA, Google Drive y Gestoría',
-            'screens.s3_desc': 'Sube tus extractos PDF de banco y tarjeta, recibe alertas de deducciones perdidas, archiva todo en tu propio Google Drive y envía el cierre mensual a tu gestor en un toque.',
-            'screens.s3_caption': 'Exportación a Drive, Cierre Mensual y Conciliación Bancaria',
-            'screens.s4_title': 'Entorno Tiempo: Fichaje Legal y Desplazamientos GPS',
-            'screens.s4_desc': 'Cumple el RD-Ley 8/2019 con control de entrada, pausas retribuidas o no retribuidas, salida, modo sin cobertura y cálculo automático de kilómetros y suplementos por zona.',
-            'screens.s4_caption': 'Control horario en vivo · Pausas y cálculo GPS por zona',
-            'screens.s5_title': 'Tu Equipo y Puente Mágico «Horas → Factura»',
-            'screens.s5_desc': 'Invita empleados o colaboradores B2B con un código de 6 caracteres (1 plaza incluida gratis en Plan Pro), gestiona tareas e incidencias y convierte horas trabajadas en factura en 1 clic.',
-            'screens.s5_caption': 'Gestión de equipo · 1 plaza Pro incluida gratis',
+            'screens.subtitle': 'Desde el ahorro fiscal real de cada ticket hasta la conciliación bancaria, Google Drive y el control horario de tu equipo.',
+            'screens.tag_fiscal': 'Entorno Fiscal',
+            'screens.tag_time': 'Entorno Tiempo',
+            'screens.s2_title': 'Ahorro Fiscal Real por Ticket',
+            'screens.s2_desc': 'Desglosa base e IVA y te enseña al instante cuánto ahorras en IRPF (Mod. 130) e IVA (Mod. 303), más tu coste real final.',
+            'screens.s3_title': 'Banco IA, Drive y Gestoría',
+            'screens.s3_desc': 'Sube extractos PDF, detecta deducciones perdidas, archiva en tu Google Drive y envía el cierre mensual a tu gestor.',
+            'screens.s4_title': 'Fichaje Legal y GPS',
+            'screens.s4_desc': 'Cumple el RD-Ley 8/2019 con entrada, pausas, salida, modo sin cobertura y cálculo automático de kilómetros y suplementos.',
+            'screens.s5_title': 'Tu Equipo y Horas a Factura',
+            'screens.s5_desc': 'Invita empleados con código de 6 caracteres (1 plaza incluida gratis en Pro) y convierte las horas del mes en factura.',
             'features.eyebrow': 'Todo lo que incluye Netto App®',
             'features.title': 'Dos entornos completos en una sola aplicación',
             'features.subtitle': 'Cambia entre tu control fiscal y el control horario con un solo toque desde el menú lateral.',
@@ -1016,22 +986,17 @@
             'strip.s4_sub': 'Mobile QR or one-time key',
             'screens.eyebrow': 'Real Netto App® screenshots',
             'screens.title': 'See your business clearly when everything connects',
-            'screens.subtitle': 'Explore how every real module works directly on iOS and Android.',
-            'screens.s1_title': 'Home: Tax Reserve & Real Net Cash',
-            'screens.s1_desc': 'See instantly how much to set aside for Spanish taxes this quarter, your real net available balance, your Tax Savings Radar, and one-tap actions for invoices and daily cash closing.',
-            'screens.s1_caption': 'Home Dashboard · Tax Precision & Real Net Balance',
-            'screens.s2_title': 'Real Tax Savings on Every Receipt',
-            'screens.s2_desc': 'Every scanned expense breaks down net base, VAT, and shows exactly how much you save on IRPF (Form 130) and VAT (Form 303), plus your true net cost.',
-            'screens.s2_caption': 'Expense Detail · IRPF + VAT Savings & True Net Cost',
-            'screens.s3_title': 'AI Bank Reconciliation, Google Drive & Accountant Pack',
-            'screens.s3_desc': 'Upload bank and card PDF statements, catch missed deductions, archive automatically in your own Google Drive, and send your monthly closing to your accountant in one tap.',
-            'screens.s3_caption': 'Google Drive Sync, Monthly Closing & Bank Reconciliation',
-            'screens.s4_title': 'Time Workspace: Legal Clock-In & GPS Travel',
-            'screens.s4_desc': 'Comply with Spanish RD-Law 8/2019 with shift clock-in, paid/unpaid breaks, offline support, and automatic GPS distance and zone surcharge calculations.',
-            'screens.s4_caption': 'Live Time Tracking · Breaks & GPS Zone Calculation',
-            'screens.s5_title': 'Team Management & «Hours → Invoice» Magic Bridge',
-            'screens.s5_desc': 'Invite employees or B2B contractors with a 6-character code (1 free seat included in Pro), manage tasks and incidents, and turn monthly hours into an invoice in one click.',
-            'screens.s5_caption': 'Team Management · 1 Free Pro Seat Included',
+            'screens.subtitle': 'From real tax savings on every receipt to AI bank reconciliation, Google Drive, and team time tracking.',
+            'screens.tag_fiscal': 'Fiscal Workspace',
+            'screens.tag_time': 'Time Workspace',
+            'screens.s2_title': 'Real Tax Savings per Receipt',
+            'screens.s2_desc': 'Breaks down net base and VAT, showing exactly how much you save on IRPF (Form 130) and VAT (Form 303), plus your true net cost.',
+            'screens.s3_title': 'AI Bank, Drive & Accountant',
+            'screens.s3_desc': 'Upload PDF statements, catch missed deductions, back up in your Google Drive, and send your monthly closing to your accountant.',
+            'screens.s4_title': 'Legal Clock-In & GPS',
+            'screens.s4_desc': 'Comply with RD-Law 8/2019 with clock-in, breaks, offline support, and automatic GPS distance and zone surcharge calculation.',
+            'screens.s5_title': 'Your Team & Hours to Invoice',
+            'screens.s5_desc': 'Invite employees with a 6-character code (1 free seat included in Pro) and turn worked hours into an invoice in one tap.',
             'features.eyebrow': 'Everything inside Netto App®',
             'features.title': 'Two complete workspaces in one mobile app',
             'features.subtitle': 'Switch seamlessly between Fiscal accounting and Time tracking from the side menu.',
@@ -1161,7 +1126,6 @@
 
         let currentLang = (new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('netto_portal_lang') || (navigator.language || 'es')).toLowerCase().startsWith('en') ? 'en' : 'es';
         let isAnnual = true;
-        let currentScreenKey = 'inicio';
         let vipSpotsRemaining = null;
         let isWebSessionSignedIn = false;
         let landingSupabase = null;
@@ -1275,27 +1239,6 @@
           });
         }
 
-        function selectScreen(key) {
-          const cfg = SCREENS[key] || SCREENS.inicio;
-          currentScreenKey = key;
-          const img = document.getElementById('showcase-img');
-          const cap = document.getElementById('showcase-caption');
-          if (img) img.src = cfg.src;
-          if (cap) cap.textContent = tr(cfg.captionKey);
-
-          document.querySelectorAll('.screen-tab-btn').forEach(function (btn) {
-            const active = btn.getAttribute('data-screen') === key;
-            const num = btn.querySelector('span');
-            if (active) {
-              btn.className = 'screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-brand bg-emerald-50/70 transition-all';
-              if (num) num.className = 'w-9 h-9 rounded-xl bg-brand text-white font-black text-sm flex items-center justify-center shrink-0';
-            } else {
-              btn.className = 'screen-tab-btn w-full text-left p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition-all';
-              if (num) num.className = 'w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black text-sm flex items-center justify-center shrink-0';
-            }
-          });
-        }
-
         function setWorkspaceTab(ws) {
           const fiscalBtn = document.getElementById('ws-tab-fiscal');
           const timeBtn = document.getElementById('ws-tab-time');
@@ -1343,7 +1286,6 @@
           });
 
           updatePricingDisplay();
-          selectScreen(currentScreenKey);
           updateVipLabel();
           renderHeaderAuthState();
         }
@@ -1376,12 +1318,6 @@
         document.getElementById('price-annual-btn').addEventListener('click', function () { isAnnual = true; updatePricingDisplay(); });
         document.getElementById('ws-tab-fiscal').addEventListener('click', function () { setWorkspaceTab('fiscal'); });
         document.getElementById('ws-tab-time').addEventListener('click', function () { setWorkspaceTab('time'); });
-
-        document.querySelectorAll('.screen-tab-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            selectScreen(btn.getAttribute('data-screen'));
-          });
-        });
 
         document.querySelectorAll('.faq-toggle').forEach(function (btn) {
           btn.addEventListener('click', function () {
