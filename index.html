@@ -113,6 +113,16 @@
       };
     </script>
 
+    <!-- Supabase JS (solo para detectar sesión web activa y contador VIP en vivo) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      if (!window.supabase) {
+        var s = document.createElement('script');
+        s.src = 'https://unpkg.com/@supabase/supabase-js@2';
+        document.head.appendChild(s);
+      }
+    </script>
+
     <!-- Sentry + PostHog EU (autocapture desactivado por RGPD) -->
     <script src="https://browser.sentry-cdn.com/8.0.0/bundle.min.js" crossorigin="anonymous"></script>
     <script>
@@ -166,14 +176,26 @@
                     <button type="button" id="lang-btn-en" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-colors text-slate-500 hover:text-ink">EN</button>
                 </div>
 
-                <a href="/portal/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                <!-- Estado: NO autenticado -->
+                <a id="nav-login-btn" href="/portal/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
                     <svg class="w-3.5 h-3.5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
                     <span data-i18n="nav.login">Iniciar sesión</span>
                 </a>
 
-                <a href="#descargar" class="inline-flex items-center px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-brand hover:bg-brandDark transition-colors shadow-sm" data-i18n="nav.cta">
+                <a id="nav-cta-btn" href="#descargar" class="inline-flex items-center px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-brand hover:bg-brandDark transition-colors shadow-sm" data-i18n="nav.cta">
                     Empezar gratis
                 </a>
+
+                <!-- Estado: SESIÓN WEB ACTIVA (se muestra automáticamente cuando el usuario ya inició sesión) -->
+                <div id="nav-session-group" class="hidden flex items-center gap-2">
+                    <a id="nav-portal-active-btn" href="/portal/" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-brand"></span>
+                        <span data-i18n="nav.my_portal">Mi Portal</span>
+                    </a>
+                    <button type="button" id="nav-logout-btn" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-red-600 bg-slate-100 hover:bg-red-50 transition-colors" data-i18n="nav.logout">
+                        Cerrar sesión
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -528,81 +550,94 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-                <!-- Plan Gratis -->
+                <!-- Plan Gratis (Freemium) -->
                 <div class="bg-white rounded-3xl p-6 border border-slate-200 flex flex-col">
-                    <h3 class="text-lg font-black text-ink" data-i18n="pricing.free_name">Plan Gratis</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-5" data-i18n="pricing.free_sub">Para empezar sin coste tras los 14 días</p>
+                    <h3 class="text-lg font-black text-ink" data-i18n="pricing.free_name">Plan Gratis (Freemium)</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-5" data-i18n="pricing.free_sub">Automático tras tus 14 días gratis, sin cargos</p>
                     <div class="mb-5">
                         <span class="text-3xl font-black text-ink">0€</span>
                         <span class="text-xs text-slate-500 font-semibold" data-i18n="pricing.per_month">/mes</span>
                     </div>
                     <ul class="space-y-2.5 text-xs text-slate-600 flex-1 mb-6">
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f1">Presupuestos y facturas manuales ilimitadas</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f2">Escáner IA: 3 facturas/mes</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f3">Asesor Fiscal IA: 1 consulta/mes</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f1">Presupuestos y facturas ilimitadas manualmente</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f2">Escáner IA limitado (3 facturas/mes)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f3">Asesor IA restringido (1 consulta/mes)</span></li>
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.free_f4">Conciliación bancaria manual</span></li>
+                        <li class="flex items-start gap-2"><span class="text-slate-400 font-black">•</span><span data-i18n="pricing.free_f5">Sin Alertas Proactivas ni Drive automático</span></li>
                     </ul>
                     <a href="#descargar" class="w-full py-3 rounded-xl text-center text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-ink transition-colors" data-i18n="pricing.free_cta">Descargar gratis</a>
                 </div>
 
-                <!-- Plan Básico -->
+                <!-- Plan Básico (Paridad 1:1 con /portal/) -->
                 <div class="bg-white rounded-3xl p-6 border border-slate-200 flex flex-col">
-                    <h3 class="text-lg font-black text-ink" data-i18n="pricing.basic_name">Autónomo Básico</h3>
-                    <p class="text-xs text-slate-500 mt-1 mb-5" data-i18n="pricing.basic_sub">Control diario y cobros rápidos</p>
+                    <h3 class="text-lg font-black text-ink" data-i18n="pricing.basic_name">Plan Básico</h3>
+                    <p class="text-xs text-slate-500 mt-1 mb-5" data-i18n="pricing.basic_sub">Autónomo Básico</p>
                     <div class="mb-5">
                         <span id="basic-price-val" class="text-3xl font-black text-ink">99€</span>
                         <span id="basic-price-period" class="text-xs text-slate-500 font-semibold" data-i18n="pricing.per_year_vat">/año + IVA</span>
                     </div>
-                    <ul class="space-y-2.5 text-xs text-slate-600 flex-1 mb-6">
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f1">Escáner IA: 50 facturas y tickets/mes</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f2">Asesor Fiscal IA: 5 consultas/día</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f3">Cobros QR (Bizum, SEPA y Stripe) + Caja diaria</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f4">Previsión IVA/IRPF (303 y 130) + Drive manual</span></li>
+                    <ul class="space-y-2 text-xs text-slate-600 flex-1 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f1">Facturas y presupuestos oficiales ilimitados (Ley Antifraude)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f2">Cobros con QR: Bizum, Transferencia SEPA y Stripe</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f3">Cobro en Efectivo y Cierre de Caja Diario</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f4">Previsión en tiempo real de IVA e IRPF (Modelos 303 y 130)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f5">Escáner IA: 50 facturas y tickets/mes</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f6">Asesor IA: 5 consultas/día</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f7">Conciliación de extractos bancarios PDF (Manual)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f8">Copia de seguridad en Google Drive (Manual)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f9">Soporte y Ayuda técnica</span></li>
                     </ul>
                     <a href="/portal/?plan=basico" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-ink hover:bg-slate-800 text-white transition-colors" data-plan="basico" data-i18n="pricing.basic_cta">Elegir Plan Básico</a>
                 </div>
 
-                <!-- Plan Autónomo Pro -->
+                <!-- Plan Autónomo Pro (Paridad 1:1 con /portal/) -->
                 <div class="bg-white rounded-3xl p-6 border-2 border-brand shadow-xl shadow-emerald-600/10 flex flex-col relative">
-                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="pricing.pro_badge">Más Popular</span>
-                    <h3 class="text-lg font-black text-ink" data-i18n="pricing.pro_name">Autónomo Pro</h3>
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full" data-i18n="pricing.pro_badge">MÁS POPULAR</span>
+                    <h3 class="text-lg font-black text-ink" data-i18n="pricing.pro_name">Plan Autónomo Pro</h3>
                     <p class="text-xs text-slate-500 mt-1 mb-5" data-i18n="pricing.pro_sub">IA fiscal avanzada y control horario</p>
                     <div class="mb-5">
                         <span id="pro-price-val" class="text-3xl font-black text-ink">199€</span>
                         <span id="pro-price-period" class="text-xs text-slate-500 font-semibold" data-i18n="pricing.per_year_vat">/año + IVA</span>
                     </div>
-                    <ul class="space-y-2.5 text-xs text-slate-600 flex-1 mb-6">
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f1">Escáner IA (500/mes*) + Asesor IA (100/día*)</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f2">Consultas BOE/AEAT en línea (15/mes) y 7 modelos</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f3">Auto-conciliación bancaria IA + Google Drive automático</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f4">Control horario equipo (1 plaza gratis) + Horas a factura</span></li>
+                    <ul class="space-y-2 text-xs text-slate-600 flex-1 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f1">Todo lo de Básico + Escáner IA (500/mes)*</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f2">Asesor IA (100/día*) + consultas en línea BOE y AEAT (15/mes)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f3">Auditoría IA de borradores trimestrales (7 modelos AEAT)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f4">Auto-conciliación IA y subida de extractos bancarios (3 cuenta y 3 tarjeta)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f5">Radar fiscal, Bienes de Inversión y auto-completado de datos de proveedores</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f6">Alertas IA proactivas y Google Drive automático</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f7">Control horario equipo (1 plaza gratis) y horas a factura</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f8">Acceso prioritario a nuevas funciones fiscales</span></li>
                     </ul>
                     <a href="/portal/?plan=pro" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-brand hover:bg-brandDark text-white transition-colors" data-plan="pro" data-i18n="pricing.pro_cta">Elegir Plan Pro</a>
                 </div>
 
-                <!-- Programa Embajadores VIP -->
+                <!-- Programa Embajadores VIP (Paridad 1:1 con /portal/) -->
                 <div class="bg-ink text-white rounded-3xl p-6 border border-slate-800 flex flex-col relative">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <h3 class="text-lg font-black text-white" data-i18n="pricing.vip_name">Embajadores VIP</h3>
-                        <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-black px-2 py-0.5 rounded-full">VIP</span>
+                        <h3 class="text-lg font-black text-white" data-i18n="pricing.vip_name">Programa Embajadores VIP</h3>
+                        <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0">VIP</span>
                     </div>
+                    <p class="text-[11px] text-slate-400 mb-1" data-i18n="pricing.vip_sub">Tarifa Preferente de Lanzamiento (Plazas Limitadas)</p>
                     <p id="landing-vip-counter" class="text-xs font-bold text-amber-300 mb-4" data-i18n="pricing.vip_loading">Cupo limitado de 111 plazas</p>
                     <div class="mb-5">
                         <span class="text-3xl font-black text-white">11,11€</span>
                         <span class="text-xs text-slate-400 font-semibold" data-i18n="pricing.per_month_vat">/mes + IVA</span>
                     </div>
-                    <ul class="space-y-2.5 text-xs text-slate-300 flex-1 mb-6">
-                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f1">Toda la potencia IA fiscal del Plan Pro (500 escaneos/mes*)</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f2">Auto-conciliación bancaria IA y Drive automático</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f3">Control de jornada personal (autónomo en solitario)</span></li>
-                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f4">Tarifa preferente de lanzamiento (>40% ahorro frente a Pro)</span></li>
+                    <ul class="space-y-2 text-xs text-slate-300 flex-1 mb-4">
+                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f1">Toda la potencia de IA fiscal del Plan Pro para autónomos (500 escaneos/mes y Asesor IA)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f2">Auditoría IA de borradores trimestrales (7 modelos AEAT) y Radar fiscal preventivo</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f3">Auto-conciliación bancaria IA (3 cuenta y 3 tarjeta) y Google Drive automático</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f4">Control de jornada personal (modo autónomo solitario, sin equipo)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brandLight font-black">✓</span><span data-i18n="pricing.vip_f5">Tarifa preferente de lanzamiento: 11,11 €/mes* (más del 40% de ahorro frente a Pro)</span></li>
                     </ul>
-                    <a href="/portal/?plan=vip" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-ink transition-colors" data-plan="vip" data-i18n="pricing.vip_cta">Ver disponibilidad VIP</a>
+                    <p class="text-[10px] text-slate-400 leading-relaxed mb-5" data-i18n="pricing.vip_disclaimer">*Tarifa preferente sujeta a mantenimiento de suscripción activa y a condiciones generales del servicio. No incluye gestión horaria de equipo ni conversión de horas a factura (exclusivos de Plan Pro).</p>
+                    <a id="landing-vip-cta" href="/portal/?plan=vip" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-ink transition-colors" data-plan="vip" data-i18n="pricing.vip_cta">Asegurar mi plaza VIP</a>
                 </div>
             </div>
 
             <p class="text-[11px] text-slate-500 text-center max-w-4xl mx-auto mt-8 leading-relaxed" data-i18n="pricing.fair_use">
-                *Sujeto a Política de Uso Justo. Los pagos se procesan de forma segura con Stripe a través del portal web mediante acceso verificado con Netto App®. Cancela en cualquier momento sin permanencia. Las respuestas de IA tienen carácter orientativo y no sustituyen el dictamen de un asesor fiscal colegiado.
+                *Servicio sujeto a Política de Uso Justo: las funcionalidades automatizadas de Inteligencia Artificial (500 escaneos/mes, 100 consultas diarias al Asesor IA, 15 consultas en línea BOE y AEAT/mes) y la lectura de extractos bancarios (3 de cuenta y 3 de tarjeta al mes) están sujetas a límites técnicos de seguridad operativa y disponibilidad del servicio, para evitar usos automatizados o abusivos. Las respuestas de IA tienen carácter meramente orientativo y no sustituyen el dictamen de un asesor fiscal colegiado. Solo el Plan Autónomo Pro incluye gestión horaria de equipo con 1 plaza de trabajador gratuita y conversión de horas a factura (plazas adicionales: 2,99 €/mes + IVA). La tarifa preferente de lanzamiento del Programa Embajadores VIP (11,11 €/mes, cupo de 111 plazas) requiere mantener la suscripción activa al corriente de pago y está sujeta a condiciones generales del servicio y a posibles revisiones extraordinarias si varían sustancialmente los costes de proveedores externos o requisitos regulatorios. Pagos procesados de forma 100% segura por Stripe. Cancela en cualquier momento.
             </p>
         </div>
     </section>
@@ -734,7 +769,7 @@
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.82 1.14-1.97 1.01-3.11-.98.04-2.17.65-2.87 1.47-.63.72-1.18 1.89-1.03 3.01 1.1.08 2.21-.55 2.89-1.37z"/></svg>
                     <span data-i18n="download.ios_btn">App Store · Próximamente (Solicitar acceso)</span>
                 </a>
-                <a href="/portal/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-extrabold text-sm transition-colors" data-i18n="download.already_user_btn">
+                <a id="download-portal-btn" href="/portal/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-extrabold text-sm transition-colors" data-i18n="download.already_user_btn">
                     Ya tengo Netto App · Ir al Portal Web
                 </a>
             </div>
@@ -783,6 +818,8 @@
             'nav.faq': 'FAQ',
             'nav.login': 'Iniciar sesión',
             'nav.cta': 'Empezar gratis',
+            'nav.my_portal': 'Mi Portal',
+            'nav.logout': 'Cerrar sesión',
             'hero.badge': 'Hecho para autónomos y empresas en España',
             'hero.title': 'Tu negocio al día. Tus impuestos bajo control. En neto.',
             'hero.subtitle': 'Escanea tickets y facturas con IA, emite facturas conformes a la Ley Antifraude, concilia tus extractos bancarios PDF, consulta a tu Asesor Fiscal IA 24/7 y lleva el control horario legal de tu equipo desde una sola app.',
@@ -867,38 +904,51 @@
             'pricing.per_month': '/mes',
             'pricing.per_month_vat': '/mes + IVA',
             'pricing.per_year_vat': '/año + IVA',
-            'pricing.free_name': 'Plan Gratis',
-            'pricing.free_sub': 'Para empezar sin coste tras los 14 días',
-            'pricing.free_f1': 'Presupuestos y facturas manuales ilimitadas',
-            'pricing.free_f2': 'Escáner IA: 3 facturas/mes',
-            'pricing.free_f3': 'Asesor Fiscal IA: 1 consulta/mes',
+            'pricing.free_name': 'Plan Gratis (Freemium)',
+            'pricing.free_sub': 'Automático tras tus 14 días gratis, sin cargos',
+            'pricing.free_f1': 'Presupuestos y facturas ilimitadas manualmente',
+            'pricing.free_f2': 'Escáner IA limitado (3 facturas/mes)',
+            'pricing.free_f3': 'Asesor IA restringido (1 consulta/mes)',
             'pricing.free_f4': 'Conciliación bancaria manual',
+            'pricing.free_f5': 'Sin Alertas Proactivas ni Drive automático',
             'pricing.free_cta': 'Descargar gratis',
-            'pricing.basic_name': 'Autónomo Básico',
-            'pricing.basic_sub': 'Control diario y cobros rápidos',
-            'pricing.basic_f1': 'Escáner IA: 50 facturas y tickets/mes',
-            'pricing.basic_f2': 'Asesor Fiscal IA: 5 consultas/día',
-            'pricing.basic_f3': 'Cobros QR (Bizum, SEPA y Stripe) + Caja diaria',
-            'pricing.basic_f4': 'Previsión IVA/IRPF (303 y 130) + Drive manual',
+            'pricing.basic_name': 'Plan Básico',
+            'pricing.basic_sub': 'Autónomo Básico',
+            'pricing.basic_f1': 'Facturas y presupuestos oficiales ilimitados (Ley Antifraude)',
+            'pricing.basic_f2': 'Cobros con QR: Bizum, Transferencia SEPA y Stripe',
+            'pricing.basic_f3': 'Cobro en Efectivo y Cierre de Caja Diario',
+            'pricing.basic_f4': 'Previsión en tiempo real de IVA e IRPF (Modelos 303 y 130)',
+            'pricing.basic_f5': 'Escáner IA: 50 facturas y tickets/mes',
+            'pricing.basic_f6': 'Asesor IA: 5 consultas/día',
+            'pricing.basic_f7': 'Conciliación de extractos bancarios PDF (Manual)',
+            'pricing.basic_f8': 'Copia de seguridad en Google Drive (Manual)',
+            'pricing.basic_f9': 'Soporte y Ayuda técnica',
             'pricing.basic_cta': 'Elegir Plan Básico',
-            'pricing.pro_badge': 'Más Popular',
-            'pricing.pro_name': 'Autónomo Pro',
+            'pricing.pro_badge': 'MÁS POPULAR',
+            'pricing.pro_name': 'Plan Autónomo Pro',
             'pricing.pro_sub': 'IA fiscal avanzada y control horario',
-            'pricing.pro_f1': 'Escáner IA (500/mes*) + Asesor IA (100/día*)',
-            'pricing.pro_f2': 'Consultas BOE/AEAT en línea (15/mes) y 7 modelos',
-            'pricing.pro_f3': 'Auto-conciliación bancaria IA + Google Drive automático',
-            'pricing.pro_f4': 'Control horario equipo (1 plaza gratis) + Horas a factura',
+            'pricing.pro_f1': 'Todo lo de Básico + Escáner IA (500/mes)*',
+            'pricing.pro_f2': 'Asesor IA (100/día*) + consultas en línea BOE y AEAT (15/mes)',
+            'pricing.pro_f3': 'Auditoría IA de borradores trimestrales (7 modelos AEAT)',
+            'pricing.pro_f4': 'Auto-conciliación IA y subida de extractos bancarios (3 cuenta y 3 tarjeta)',
+            'pricing.pro_f5': 'Radar fiscal, Bienes de Inversión y auto-completado de datos de proveedores',
+            'pricing.pro_f6': 'Alertas IA proactivas y Google Drive automático',
+            'pricing.pro_f7': 'Control horario equipo (1 plaza gratis) y horas a factura',
+            'pricing.pro_f8': 'Acceso prioritario a nuevas funciones fiscales',
             'pricing.pro_cta': 'Elegir Plan Pro',
-            'pricing.vip_name': 'Embajadores VIP',
+            'pricing.vip_name': 'Programa Embajadores VIP',
+            'pricing.vip_sub': 'Tarifa Preferente de Lanzamiento (Plazas Limitadas)',
             'pricing.vip_loading': 'Cupo limitado de 111 plazas',
             'pricing.vip_spots_left': '🔥 Quedan {count} de 111 plazas',
-            'pricing.vip_sold_out': '🔥 Cupo completo (111/111)',
-            'pricing.vip_f1': 'Toda la potencia IA fiscal del Plan Pro (500 escaneos/mes*)',
-            'pricing.vip_f2': 'Auto-conciliación bancaria IA y Drive automático',
-            'pricing.vip_f3': 'Control de jornada personal (autónomo en solitario)',
-            'pricing.vip_f4': 'Tarifa preferente de lanzamiento (>40% ahorro frente a Pro)',
-            'pricing.vip_cta': 'Ver disponibilidad VIP',
-            'pricing.fair_use': '*Sujeto a Política de Uso Justo. Los pagos se procesan de forma segura con Stripe a través del portal web mediante acceso verificado con Netto App®. Cancela en cualquier momento sin permanencia. Las respuestas de IA tienen carácter orientativo y no sustituyen el dictamen de un asesor fiscal colegiado.',
+            'pricing.vip_sold_out': '🔥 SOLD OUT - Cupo Lleno',
+            'pricing.vip_f1': 'Toda la potencia de IA fiscal del Plan Pro para autónomos (500 escaneos/mes y Asesor IA)',
+            'pricing.vip_f2': 'Auditoría IA de borradores trimestrales (7 modelos AEAT) y Radar fiscal preventivo',
+            'pricing.vip_f3': 'Auto-conciliación bancaria IA (3 cuenta y 3 tarjeta) y Google Drive automático',
+            'pricing.vip_f4': 'Control de jornada personal (modo autónomo solitario, sin equipo)',
+            'pricing.vip_f5': 'Tarifa preferente de lanzamiento: 11,11 €/mes* (más del 40% de ahorro frente a Pro)',
+            'pricing.vip_disclaimer': '*Tarifa preferente sujeta a mantenimiento de suscripción activa y a condiciones generales del servicio. No incluye gestión horaria de equipo ni conversión de horas a factura (exclusivos de Plan Pro).',
+            'pricing.vip_cta': 'Asegurar mi plaza VIP',
+            'pricing.fair_use': '*Servicio sujeto a Política de Uso Justo: las funcionalidades automatizadas de Inteligencia Artificial (500 escaneos/mes, 100 consultas diarias al Asesor IA, 15 consultas en línea BOE y AEAT/mes) y la lectura de extractos bancarios (3 de cuenta y 3 de tarjeta al mes) están sujetas a límites técnicos de seguridad operativa y disponibilidad del servicio, para evitar usos automatizados o abusivos. Las respuestas de IA tienen carácter meramente orientativo y no sustituyen el dictamen de un asesor fiscal colegiado. Solo el Plan Autónomo Pro incluye gestión horaria de equipo con 1 plaza de trabajador gratuita y conversión de horas a factura (plazas adicionales: 2,99 €/mes + IVA). La tarifa preferente de lanzamiento del Programa Embajadores VIP (11,11 €/mes, cupo de 111 plazas) requiere mantener la suscripción activa al corriente de pago y está sujeta a condiciones generales del servicio y a posibles revisiones extraordinarias si varían sustancialmente los costes de proveedores externos o requisitos regulatorios. Pagos procesados de forma 100% segura por Stripe. Cancela en cualquier momento.',
             'security.eyebrow': 'Seguridad y Privacidad RGPD',
             'security.title': 'Tus datos fiscales protegidos como en tu banco',
             'security.desc': 'Bloqueo biométrico (Face ID / Touch ID), Modo Discreto para ocultar tus importes en público, exportación completa RGPD, servidores en la Unión Europea y acceso web sin contraseñas tipo Cl@ve Móvil (escaneando QR o clave temporal con cierre independiente por dispositivo).',
@@ -926,6 +976,7 @@
             'download.subtitle': 'Descarga Netto App® en tu móvil, disfruta de 14 días gratis del Plan Pro sin tarjeta y descubre cuánto ganas realmente en neto.',
             'download.ios_btn': 'App Store · Próximamente (Solicitar acceso)',
             'download.already_user_btn': 'Ya tengo Netto App · Ir al Portal Web',
+            'download.active_portal_btn': 'Ir a Mi Portal (Sesión activa)',
             'download.note': 'Disponible para iOS (en revisión oficial de App Store) y próximamente en Google Play.',
             'footer.portal': 'Portal de Suscripciones',
             'footer.terms': 'Términos del Servicio',
@@ -941,6 +992,8 @@
             'nav.faq': 'FAQ',
             'nav.login': 'Sign in',
             'nav.cta': 'Start free',
+            'nav.my_portal': 'My Portal',
+            'nav.logout': 'Sign Out',
             'hero.badge': 'Built for freelancers & businesses in Spain',
             'hero.title': 'Your business in order. Your taxes under control. In net.',
             'hero.subtitle': 'Scan receipts and invoices with AI, issue Spanish Anti-Fraud Law compliant invoices, reconcile PDF bank statements, ask your 24/7 AI Tax Advisor, and track legal work hours from one app.',
@@ -1025,38 +1078,51 @@
             'pricing.per_month': '/mo',
             'pricing.per_month_vat': '/mo + VAT',
             'pricing.per_year_vat': '/yr + VAT',
-            'pricing.free_name': 'Free Plan',
-            'pricing.free_sub': 'Keep using Netto at zero cost after trial',
-            'pricing.free_f1': 'Unlimited manual quotes & invoices',
-            'pricing.free_f2': 'AI Scanner: 3 invoices/month',
-            'pricing.free_f3': 'AI Tax Advisor: 1 query/month',
+            'pricing.free_name': 'Free Plan (Freemium)',
+            'pricing.free_sub': 'Automatic after your 14 free days, zero charges',
+            'pricing.free_f1': 'Unlimited manual quotes and invoices',
+            'pricing.free_f2': 'Limited AI Scanner (3 invoices/month)',
+            'pricing.free_f3': 'Restricted AI Advisor (1 query/month)',
             'pricing.free_f4': 'Manual bank reconciliation',
+            'pricing.free_f5': 'No Proactive Alerts or automatic Drive',
             'pricing.free_cta': 'Download free',
             'pricing.basic_name': 'Basic Plan',
-            'pricing.basic_sub': 'Daily control & fast QR payments',
-            'pricing.basic_f1': 'AI Scanner: 50 invoices & receipts/month',
-            'pricing.basic_f2': 'AI Tax Advisor: 5 queries/day',
-            'pricing.basic_f3': 'QR Payments (Bizum, SEPA & Stripe) + Cash closing',
-            'pricing.basic_f4': 'Live VAT/IRPF forecast (303 & 130) + Manual Drive',
+            'pricing.basic_sub': 'Essential Freelancer',
+            'pricing.basic_f1': 'Unlimited official invoices & quotes (Anti-Fraud Law)',
+            'pricing.basic_f2': 'QR Payments: Bizum, SEPA Transfer & Stripe',
+            'pricing.basic_f3': 'Cash Payment & Daily Cash Closing',
+            'pricing.basic_f4': 'Real-time VAT & Income Tax forecast (303 & 130)',
+            'pricing.basic_f5': 'AI Scanner: 50 invoices & receipts/month',
+            'pricing.basic_f6': 'AI Advisor: 5 queries/day',
+            'pricing.basic_f7': 'PDF bank statement reconciliation (Manual)',
+            'pricing.basic_f8': 'Google Drive backup (Manual)',
+            'pricing.basic_f9': 'Technical Support & Help',
             'pricing.basic_cta': 'Choose Basic Plan',
-            'pricing.pro_badge': 'Most Popular',
-            'pricing.pro_name': 'Pro Plan',
-            'pricing.pro_sub': 'Advanced tax AI & team time tracking',
-            'pricing.pro_f1': 'AI Scanner (500/mo*) + AI Advisor (100/day*)',
-            'pricing.pro_f2': 'Live BOE/AEAT search (15/mo) & 7 tax forms',
-            'pricing.pro_f3': 'AI Bank Reconciliation + Automatic Google Drive',
-            'pricing.pro_f4': 'Team time tracking (1 free seat) + Hours to Invoice',
+            'pricing.pro_badge': 'MOST POPULAR',
+            'pricing.pro_name': 'Freelancer Pro Plan',
+            'pricing.pro_sub': 'Advanced tax AI & time tracking',
+            'pricing.pro_f1': 'Everything in Basic + AI Scanner (500/mo)*',
+            'pricing.pro_f2': 'AI Advisor (100/day*) + online BOE & AEAT lookups (15/mo)',
+            'pricing.pro_f3': 'AI Audit of quarterly tax drafts (7 AEAT forms)',
+            'pricing.pro_f4': 'AI Auto-reconciliation & bank statement uploads (3 bank & 3 card)',
+            'pricing.pro_f5': 'Tax radar, Investment Assets & supplier data auto-fill',
+            'pricing.pro_f6': 'Proactive AI alerts & automatic Google Drive',
+            'pricing.pro_f7': 'Team time tracking (1 free seat) & hours-to-invoice',
+            'pricing.pro_f8': 'Priority access to new fiscal features',
             'pricing.pro_cta': 'Choose Pro Plan',
-            'pricing.vip_name': 'VIP Ambassadors',
+            'pricing.vip_name': 'VIP Ambassadors Program',
+            'pricing.vip_sub': 'Special Launch Rate (Limited Spots)',
             'pricing.vip_loading': 'Limited to 111 spots',
             'pricing.vip_spots_left': '🔥 {count} of 111 spots left',
-            'pricing.vip_sold_out': '🔥 Sold out (111/111)',
-            'pricing.vip_f1': 'Full Pro fiscal AI power (500 AI scans/mo*)',
-            'pricing.vip_f2': 'AI Bank Reconciliation & Automatic Drive',
-            'pricing.vip_f3': 'Personal time tracking (solo business mode)',
-            'pricing.vip_f4': 'Preferential launch rate (>40% off vs. Pro)',
-            'pricing.vip_cta': 'Check VIP availability',
-            'pricing.fair_use': '*Subject to Fair Use Policy. Payments are processed securely via Stripe on the web portal using Netto App® verified sign-in. Cancel anytime with no lock-in. AI responses are informational and do not replace a licensed tax advisor.',
+            'pricing.vip_sold_out': '🔥 SOLD OUT - Limit Reached',
+            'pricing.vip_f1': 'All the Pro tax AI power for individual freelancers (500 scans/mo & AI Advisor)',
+            'pricing.vip_f2': 'AI audit of quarterly tax drafts (7 AEAT forms) & preventive tax radar',
+            'pricing.vip_f3': 'AI bank auto-reconciliation (3 bank & 3 card) & automatic Google Drive',
+            'pricing.vip_f4': 'Personal shift time tracking (solo freelancer mode, no team)',
+            'pricing.vip_f5': 'Special launch rate: €11.11/mo* (over 40% savings vs Pro)',
+            'pricing.vip_disclaimer': '*Special rate subject to active subscription and general terms of service. Does not include team management or hours-to-invoice conversion (exclusive to Pro Plan).',
+            'pricing.vip_cta': 'Claim my VIP spot',
+            'pricing.fair_use': '*Service subject to Fair Use Policy: automated Artificial Intelligence features (500 scans/month, 100 daily AI Advisor queries, 15 online BOE & AEAT lookups/month) and bank statement parsing (3 bank and 3 card statements/month) are subject to technical operational security limits and service availability to prevent automated or abusive usage. AI responses are purely informational and do not replace the opinion of a certified tax advisor. Only the Freelancer Pro Plan includes team time tracking with 1 free employee seat and hours-to-invoice conversion (additional seats cost €2.99/month + VAT). The VIP Ambassadors Program preferential launch rate (€11.11/month, 111 spots limit) requires keeping an active subscription in good standing, is subject to general terms of service and to possible extraordinary revisions if external infrastructure/AI provider costs or regulatory requirements change substantially. Payments processed 100% securely by Stripe. Cancel anytime.',
             'security.eyebrow': 'Security & GDPR Privacy',
             'security.title': 'Your fiscal data protected to banking standards',
             'security.desc': 'Biometric lock (Face ID / Touch ID), Discrete Mode to hide amounts in public, full GDPR export, EU servers, and passwordless Cl@ve-style web login (QR scan or temporary key with per-device sign-out).',
@@ -1084,6 +1150,7 @@
             'download.subtitle': 'Download Netto App® on your phone, enjoy 14 free days of Pro with no card required, and see what you truly earn in net.',
             'download.ios_btn': 'App Store · Coming Soon (Request access)',
             'download.already_user_btn': 'Already have Netto App · Open Web Portal',
+            'download.active_portal_btn': 'Open My Portal (Signed in)',
             'download.note': 'Available for iOS (currently in official App Store review) and coming soon to Google Play.',
             'footer.portal': 'Subscription Portal',
             'footer.terms': 'Terms of Service',
@@ -1096,6 +1163,63 @@
         let isAnnual = true;
         let currentScreenKey = 'inicio';
         let vipSpotsRemaining = null;
+        let isWebSessionSignedIn = false;
+        let landingSupabase = null;
+
+        function getLandingSupabase() {
+          if (landingSupabase) return landingSupabase;
+          if (window.supabase && typeof window.supabase.createClient === 'function') {
+            landingSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          }
+          return landingSupabase;
+        }
+
+        function renderHeaderAuthState() {
+          const loginBtn = document.getElementById('nav-login-btn');
+          const ctaBtn = document.getElementById('nav-cta-btn');
+          const sessionGroup = document.getElementById('nav-session-group');
+          const dlPortalBtn = document.getElementById('download-portal-btn');
+
+          if (isWebSessionSignedIn) {
+            if (loginBtn) { loginBtn.classList.add('hidden'); loginBtn.classList.remove('sm:inline-flex'); }
+            if (ctaBtn) { ctaBtn.classList.add('hidden'); ctaBtn.classList.remove('inline-flex'); }
+            if (sessionGroup) sessionGroup.classList.remove('hidden');
+            if (dlPortalBtn) dlPortalBtn.textContent = tr('download.active_portal_btn');
+          } else {
+            if (loginBtn) { loginBtn.classList.add('hidden', 'sm:inline-flex'); }
+            if (ctaBtn) { ctaBtn.classList.remove('hidden'); ctaBtn.classList.add('inline-flex'); }
+            if (sessionGroup) sessionGroup.classList.add('hidden');
+            if (dlPortalBtn) dlPortalBtn.textContent = tr('download.already_user_btn');
+          }
+        }
+
+        async function checkLandingWebSession() {
+          const client = getLandingSupabase();
+          if (!client) return;
+          try {
+            const { data: { session } } = await client.auth.getSession();
+            if (!session) {
+              isWebSessionSignedIn = false;
+              renderHeaderAuthState();
+              return;
+            }
+            const activeRes = await client.rpc('rpc_is_my_session_active');
+            if (!activeRes.error && activeRes.data === false) {
+              await client.auth.signOut({ scope: 'local' }).catch(function () {});
+              isWebSessionSignedIn = false;
+              renderHeaderAuthState();
+              return;
+            }
+            isWebSessionSignedIn = true;
+            const portalBtn = document.getElementById('nav-portal-active-btn');
+            if (portalBtn && session.user && session.user.email) {
+              portalBtn.setAttribute('title', session.user.email);
+            }
+            renderHeaderAuthState();
+          } catch (_) {
+            // Mantiene el estado actual si hay corte puntual de red
+          }
+        }
 
         function tr(key, vars) {
           const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
@@ -1221,6 +1345,7 @@
           updatePricingDisplay();
           selectScreen(currentScreenKey);
           updateVipLabel();
+          renderHeaderAuthState();
         }
 
         async function loadLiveVipSpots() {
@@ -1267,8 +1392,27 @@
           });
         });
 
+        const navLogoutBtn = document.getElementById('nav-logout-btn');
+        if (navLogoutBtn) {
+          navLogoutBtn.addEventListener('click', async function () {
+            const client = getLandingSupabase();
+            if (client) {
+              await client.auth.signOut({ scope: 'local' }).catch(function () {});
+            }
+            isWebSessionSignedIn = false;
+            renderHeaderAuthState();
+          });
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) {
+            void checkLandingWebSession();
+          }
+        });
+
         applyLanguage(currentLang, false);
         void loadLiveVipSpots();
+        void checkLandingWebSession();
       })();
     </script>
 </body>
