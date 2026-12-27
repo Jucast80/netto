@@ -1014,6 +1014,53 @@
         return legend;
       }
 
+      const WEEKDAY_TO_ES = { mon: "L", tue: "M", wed: "X", thu: "J", fri: "V", sat: "S", sun: "D" };
+
+      function isSlotInsideStaffSchedule(staffObj, wdKey, cur, end, businessSched) {
+        const bOpen = toMin(businessSched.open);
+        const bClose = toMin(businessSched.close);
+        if (bOpen === null || bClose === null) return false;
+
+        // Owner or no custom employee shift: follow business open/close + business lunch break
+        if (!staffObj || staffObj.key === "owner" || !staffObj.has_custom_schedule) {
+          if (cur < bOpen || end > bClose) return false;
+          const brStart = businessSched.break_start ? toMin(businessSched.break_start) : null;
+          const brEnd = businessSched.break_end ? toMin(businessSched.break_end) : null;
+          if (brStart !== null && brEnd !== null && brEnd > brStart && cur < brEnd && end > brStart) {
+            return false;
+          }
+          return true;
+        }
+
+        if (Array.isArray(staffObj.working_days) && staffObj.working_days.length > 0) {
+          const esLetter = WEEKDAY_TO_ES[wdKey];
+          const works = staffObj.working_days.some((d) => {
+            const clean = String(d || "").trim();
+            return clean === esLetter || clean.toLowerCase() === wdKey;
+          });
+          if (!works) return false;
+        }
+
+        const sOpen = staffObj.shift_start_time ? toMin(staffObj.shift_start_time) : null;
+        const sClose = staffObj.shift_end_time ? toMin(staffObj.shift_end_time) : null;
+        const effOpen = sOpen !== null ? Math.max(bOpen, sOpen) : bOpen;
+        const effClose = sClose !== null ? Math.min(bClose, sClose) : bClose;
+        if (cur < effOpen || end > effClose) return false;
+
+        const eBrStart = staffObj.break_start_time ? toMin(staffObj.break_start_time) : null;
+        const eBrEnd = staffObj.break_end_time ? toMin(staffObj.break_end_time) : null;
+        if (eBrStart !== null && eBrEnd !== null && eBrEnd > eBrStart) {
+          if (cur < eBrEnd && end > eBrStart) return false;
+        } else {
+          const brStart = businessSched.break_start ? toMin(businessSched.break_start) : null;
+          const brEnd = businessSched.break_end ? toMin(businessSched.break_end) : null;
+          if (brStart !== null && brEnd !== null && brEnd > brStart && cur < brEnd && end > brStart) {
+            return false;
+          }
+        }
+        return true;
+      }
+
       function renderSlots() {
         const area = el("slotsArea");
         area.replaceChildren();
@@ -1021,7 +1068,8 @@
 
         const parts = state.selectedDate.split("-").map(Number);
         const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-        const sched = (state.data.working_hours || {})[WEEKDAYS[dt.getDay()]];
+        const wdKey = WEEKDAYS[dt.getDay()];
+        const sched = (state.data.working_hours || {})[wdKey];
         if (!sched || !sched.enabled) {
           const p = document.createElement("p");
           p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
@@ -1039,16 +1087,23 @@
         const todayStr = formatYMD(now);
         const earliestMin = state.selectedDate === todayStr ? now.getHours() * 60 + now.getMinutes() + minNotice * 60 : 0;
 
-        const staffList = state.data.staff || [{ key: "owner" }];
-        const candidates = state.selectedStaffKey === "any" ? staffList.map((s) => s.key) : [state.selectedStaffKey];
+        const staffList = (state.data.staff || [{ key: "owner" }]).map((s) => ({
+          ...s,
+          has_custom_schedule: s.key !== "owner" && Boolean(s.shift_start_time || s.shift_end_time || (Array.isArray(s.working_days) && s.working_days.length > 0) || s.break_start_time),
+        }));
+        const candidates = state.selectedStaffKey === "any"
+          ? staffList
+          : staffList.filter((s) => s.key === state.selectedStaffKey);
 
         const slots = [];
         for (let cur = openMin; cur + dur <= closeMin; cur += interval) {
           if (cur < earliestMin) continue;
           const end = cur + dur;
-          const hasFreeStaff = candidates.some((sKey) => {
+          const workingCandidates = candidates.filter((s) => isSlotInsideStaffSchedule(s, wdKey, cur, end, sched));
+          if (workingCandidates.length === 0) continue; // omit lunch break & off-shift hours cleanly
+          const hasFreeStaff = workingCandidates.some((s) => {
             return !state.busyIntervals.some((b) => {
-              if (b.staff_key !== sKey) return false;
+              if (b.staff_key !== s.key) return false;
               const bs = toMin(b.start_time);
               const be = toMin(b.end_time);
               return bs !== null && be !== null && cur < be && end > bs;
@@ -1552,7 +1607,8 @@
 
         const parts = state.mSelectedDate.split("-").map(Number);
         const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-        const sched = (state.manageData.working_hours || {})[WEEKDAYS[dt.getDay()]];
+        const wdKey = WEEKDAYS[dt.getDay()];
+        const sched = (state.manageData.working_hours || {})[wdKey];
         if (!sched || !sched.enabled) {
           const p = document.createElement("p");
           p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
@@ -1570,11 +1626,15 @@
         const todayStr = formatYMD(now);
         const earliestMin = state.mSelectedDate === todayStr ? now.getHours() * 60 + now.getMinutes() + minNotice * 60 : 0;
         const staffKey = appt.staff_key || "owner";
+        const staffSchedObj = state.manageData.staff_schedule
+          ? { key: staffKey, has_custom_schedule: true, ...state.manageData.staff_schedule }
+          : { key: staffKey, has_custom_schedule: false };
 
         const slots = [];
         for (let cur = openMin; cur + dur <= closeMin; cur += interval) {
           if (cur < earliestMin) continue;
           const end = cur + dur;
+          if (!isSlotInsideStaffSchedule(staffSchedObj, wdKey, cur, end, sched)) continue;
           const isCurrent = state.mSelectedDate === appt.appointment_date && fromMin(cur) === appt.start_time;
           const taken = state.mBusyIntervals.some((b) => {
             if (b.staff_key !== staffKey) return false;
