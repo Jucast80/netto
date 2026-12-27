@@ -310,6 +310,29 @@
       margin-top: 22px;
     }
     .powered a { color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .gdpr-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 4px 0 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .gdpr-box input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .gdpr-box a { color: var(--emerald); font-weight: 700; text-decoration: underline; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -379,6 +402,10 @@
             <label for="clientNotes" data-i18n="lblNotes"></label>
             <textarea id="clientNotes" rows="2" maxlength="300"></textarea>
           </div>
+          <label class="gdpr-box" for="gdprConsent">
+            <input id="gdprConsent" type="checkbox" required />
+            <span id="gdprText"></span>
+          </label>
           <button id="submitBtn" class="cta" type="submit"></button>
         </form>
       </section>
@@ -423,6 +450,12 @@
           submit: "Confirmar reserva",
           submitting: "Confirmando…",
           errFields: "Escribe tu nombre y un teléfono válido.",
+          errGdpr: "Debes aceptar la política de privacidad para confirmar la reserva.",
+          gdprPrefix: "He leído y acepto el tratamiento de mis datos por ",
+          gdprMid: " (Responsable del Tratamiento) para gestionar esta cita, con Netto App como encargado tecnológico (Art. 28 RGPD). Ver ",
+          gdprPrivacy: "Política de Privacidad",
+          gdprAnd: " y ",
+          gdprTerms: "Términos",
           errSlotTaken: "Ese horario acaba de ocuparse. Elige otro hueco.",
           errGeneric: "No se pudo completar la reserva. Inténtalo de nuevo.",
           okConfirmed: "¡Cita confirmada!",
@@ -457,6 +490,12 @@
           submit: "Confirm booking",
           submitting: "Confirming…",
           errFields: "Enter your name and a valid phone number.",
+          errGdpr: "You must accept the privacy policy to confirm your booking.",
+          gdprPrefix: "I accept the processing of my data by ",
+          gdprMid: " (Data Controller) to manage this appointment, with Netto App acting as technological Data Processor (Art. 28 GDPR). See ",
+          gdprPrivacy: "Privacy Policy",
+          gdprAnd: " and ",
+          gdprTerms: "Terms",
           errSlotTaken: "That slot was just taken. Please pick another time.",
           errGeneric: "Could not complete the booking. Please try again.",
           okConfirmed: "Appointment confirmed!",
@@ -505,6 +544,33 @@
         return Number(val || 0).toFixed(2).replace(".", state.lang === "es" ? "," : ".") + " €";
       }
 
+      function renderGdprText() {
+        const node = el("gdprText");
+        if (!node) return;
+        const bizLabel = (state.data && state.data.business_name) ? state.data.business_name : (state.lang === "es" ? "este negocio" : "this business");
+        node.replaceChildren();
+        node.appendChild(document.createTextNode(t("gdprPrefix")));
+        const strong = document.createElement("strong");
+        strong.style.color = "var(--text)";
+        strong.textContent = bizLabel;
+        node.appendChild(strong);
+        node.appendChild(document.createTextNode(t("gdprMid")));
+        const aPriv = document.createElement("a");
+        aPriv.href = "https://nettoapp.eu/privacidad/?lang=" + state.lang;
+        aPriv.target = "_blank";
+        aPriv.rel = "noopener noreferrer";
+        aPriv.textContent = t("gdprPrivacy");
+        node.appendChild(aPriv);
+        node.appendChild(document.createTextNode(t("gdprAnd")));
+        const aTerms = document.createElement("a");
+        aTerms.href = "https://nettoapp.eu/terminos/?lang=" + state.lang;
+        aTerms.target = "_blank";
+        aTerms.rel = "noopener noreferrer";
+        aTerms.textContent = t("gdprTerms");
+        node.appendChild(aTerms);
+        node.appendChild(document.createTextNode("."));
+      }
+
       function applyStaticText() {
         document.documentElement.lang = state.lang;
         el("langToggle").textContent = state.lang === "es" ? "EN" : "ES";
@@ -518,6 +584,7 @@
         document.querySelectorAll("[data-i18n]").forEach((node) => {
           node.textContent = t(node.getAttribute("data-i18n"));
         });
+        renderGdprText();
       }
 
       function showError() {
@@ -727,6 +794,7 @@
           }
 
           state.selectedDate = formatYMD(new Date());
+          renderGdprText();
           renderServices();
           renderDateStrip();
           el("loadingView").classList.add("hidden");
@@ -779,6 +847,12 @@
         if (name.length < 2 || phone.replace(/\D+/g, "").length < 9) {
           errBox.textContent = t("errFields");
           errBox.classList.remove("hidden");
+          return;
+        }
+        if (!el("gdprConsent").checked) {
+          errBox.textContent = t("errGdpr");
+          errBox.classList.remove("hidden");
+          el("gdprConsent").focus();
           return;
         }
 

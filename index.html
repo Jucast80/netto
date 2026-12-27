@@ -569,6 +569,7 @@
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f7">Conciliación de extractos bancarios PDF (Manual)</span></li>
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f8">Copia de seguridad en Google Drive (Manual)</span></li>
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f9">Soporte y Ayuda técnica</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.basic_f10">Agenda nativa (Día/Semana/Mes + Google/Apple Calendar) y citas manuales</span></li>
                     </ul>
                     <a href="/portal/?plan=basico" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-ink hover:bg-slate-800 text-white transition-colors" data-plan="basico" data-i18n="pricing.basic_cta">Elegir Plan Básico</a>
                 </div>
@@ -591,6 +592,7 @@
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f6">Alertas IA proactivas y Google Drive automático</span></li>
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f7">Control horario equipo (1 plaza gratis) y horas a factura</span></li>
                         <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f8">Acceso prioritario a nuevas funciones fiscales</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand font-black">✓</span><span data-i18n="pricing.pro_f9">Parte de Servicios del Día de empleados conectado a Cierre de Caja</span></li>
                     </ul>
                     <a href="/portal/?plan=pro" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-brand hover:bg-brandDark text-white transition-colors" data-plan="pro" data-i18n="pricing.pro_cta">Elegir Plan Pro</a>
                 </div>
@@ -616,6 +618,22 @@
                     </ul>
                     <p class="text-[10px] text-slate-400 leading-relaxed mb-5" data-i18n="pricing.vip_disclaimer">*Tarifa preferente sujeta a mantenimiento de suscripción activa y a condiciones generales del servicio. No incluye gestión horaria de equipo ni conversión de horas a factura (exclusivos de Plan Pro).</p>
                     <a id="landing-vip-cta" href="/portal/?plan=vip" class="plan-portal-link w-full py-3 rounded-xl text-center text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-ink transition-colors" data-plan="vip" data-i18n="pricing.vip_cta">Asegurar mi plaza VIP</a>
+                </div>
+            </div>
+
+            <!-- Complemento Opcional B2B (Paridad 1:1 con /portal/) -->
+            <div class="mt-8 rounded-3xl bg-emerald-50 border border-emerald-200 p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-brandDark bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-full mb-2" data-i18n="pricing.addon_booking_badge">Complemento opcional · Cualquier plan</span>
+                    <h3 class="text-lg sm:text-xl font-black text-ink" data-i18n="pricing.addon_booking_title">Reservas Online 24/7 + Código QR (0 % comisiones)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="pricing.addon_booking_desc">Sustituye plataformas de citas externas desde tu propia cuenta: enlace público sin registro para tus clientes, código QR listo para el local, catálogo de servicios con duración y confirmación directa en tu Agenda. Añadible en Plan Básico o Pro desde el portal web.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-3 shrink-0 w-full md:w-auto">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-3xl font-black text-ink">14,99€</span>
+                        <span class="text-xs text-slate-500 font-semibold" data-i18n="pricing.per_month_vat">/mes + IVA</span>
+                    </div>
+                    <a href="/portal/" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-brand hover:bg-brandDark text-white text-xs font-extrabold transition-colors" data-i18n="pricing.addon_booking_cta">Activar en el Portal</a>
                 </div>
             </div>
 
@@ -893,6 +911,7 @@
             'pricing.basic_f7': 'Conciliación de extractos bancarios PDF (Manual)',
             'pricing.basic_f8': 'Copia de seguridad en Google Drive (Manual)',
             'pricing.basic_f9': 'Soporte y Ayuda técnica',
+            'pricing.basic_f10': 'Agenda nativa (Día/Semana/Mes + Google/Apple Calendar) y citas manuales',
             'pricing.basic_cta': 'Elegir Plan Básico',
             'pricing.pro_badge': 'MÁS POPULAR',
             'pricing.pro_name': 'Plan Autónomo Pro',
@@ -905,6 +924,11 @@
             'pricing.pro_f6': 'Alertas IA proactivas y Google Drive automático',
             'pricing.pro_f7': 'Control horario equipo (1 plaza gratis) y horas a factura',
             'pricing.pro_f8': 'Acceso prioritario a nuevas funciones fiscales',
+            'pricing.pro_f9': 'Parte de Servicios del Día de empleados conectado a Cierre de Caja',
+            'pricing.addon_booking_badge': 'Complemento opcional · Cualquier plan',
+            'pricing.addon_booking_title': 'Reservas Online 24/7 + Código QR (0 % comisiones)',
+            'pricing.addon_booking_desc': 'Sustituye plataformas de citas externas desde tu propia cuenta: enlace público sin registro para tus clientes, código QR listo para el local, catálogo de servicios con duración y confirmación directa en tu Agenda. Añadible en Plan Básico o Pro desde el portal web.',
+            'pricing.addon_booking_cta': 'Activar en el Portal',
             'pricing.pro_cta': 'Elegir Plan Pro',
             'pricing.vip_name': 'Programa Embajadores VIP',
             'pricing.vip_sub': 'Tarifa Preferente de Lanzamiento (Plazas Limitadas)',
@@ -918,7 +942,7 @@
             'pricing.vip_f5': 'Tarifa preferente de lanzamiento: 11,11 €/mes* (más del 40% de ahorro frente a Pro)',
             'pricing.vip_disclaimer': '*Tarifa preferente sujeta a mantenimiento de suscripción activa y a condiciones generales del servicio. No incluye gestión horaria de equipo ni conversión de horas a factura (exclusivos de Plan Pro).',
             'pricing.vip_cta': 'Asegurar mi plaza VIP',
-            'pricing.fair_use': '*Servicio sujeto a Política de Uso Justo: las funcionalidades automatizadas de Inteligencia Artificial (500 escaneos/mes, 100 consultas diarias al Asesor IA, 15 consultas en línea BOE y AEAT/mes) y la lectura de extractos bancarios (3 de cuenta y 3 de tarjeta al mes) están sujetas a límites técnicos de seguridad operativa y disponibilidad del servicio, para evitar usos automatizados o abusivos. Las respuestas de IA tienen carácter meramente orientativo y no sustituyen el dictamen de un asesor fiscal colegiado. Solo el Plan Autónomo Pro incluye gestión horaria de equipo con 1 plaza de trabajador gratuita y conversión de horas a factura (plazas adicionales: 2,99 €/mes + IVA). La tarifa preferente de lanzamiento del Programa Embajadores VIP (11,11 €/mes, cupo de 111 plazas) requiere mantener la suscripción activa al corriente de pago y está sujeta a condiciones generales del servicio y a posibles revisiones extraordinarias si varían sustancialmente los costes de proveedores externos o requisitos regulatorios. Pagos procesados de forma 100% segura por Stripe. Cancela en cualquier momento.',
+            'pricing.fair_use': '*Servicio sujeto a Política de Uso Justo: las funcionalidades automatizadas de Inteligencia Artificial (500 escaneos/mes, 100 consultas diarias al Asesor IA, 15 consultas en línea BOE y AEAT/mes) y la lectura de extractos bancarios (3 de cuenta y 3 de tarjeta al mes) están sujetas a límites técnicos de seguridad operativa y disponibilidad del servicio, para evitar usos automatizados o abusivos. Las respuestas de IA tienen carácter meramente orientativo y no sustituyen el dictamen de un asesor fiscal colegiado. Solo el Plan Autónomo Pro incluye gestión horaria de equipo con 1 plaza de trabajador gratuita y conversión de horas a factura (plazas adicionales: 2,99 €/mes + IVA). El complemento opcional B2B Reservas Online 24/7 + QR (14,99 €/mes + IVA, 0 % comisiones) se contrata por separado en cualquier plan. La tarifa preferente de lanzamiento del Programa Embajadores VIP (11,11 €/mes, cupo de 111 plazas) requiere mantener la suscripción activa al corriente de pago y está sujeta a condiciones generales del servicio y a posibles revisiones extraordinarias si varían sustancialmente los costes de proveedores externos o requisitos regulatorios. Pagos procesados de forma 100% segura por Stripe. Cancela en cualquier momento.',
             'security.eyebrow': 'Seguridad y Privacidad RGPD',
             'security.title': 'Tus datos fiscales protegidos como en tu banco',
             'security.desc': 'Bloqueo biométrico (Face ID / Touch ID), Modo Discreto para ocultar tus importes en público, exportación completa RGPD, servidores en la Unión Europea y acceso web sin contraseñas tipo Cl@ve Móvil (escaneando QR o clave temporal con cierre independiente por dispositivo).',
@@ -1062,6 +1086,7 @@
             'pricing.basic_f7': 'PDF bank statement reconciliation (Manual)',
             'pricing.basic_f8': 'Google Drive backup (Manual)',
             'pricing.basic_f9': 'Technical Support & Help',
+            'pricing.basic_f10': 'Native Agenda (Day/Week/Month + Google/Apple Calendar) & manual appointments',
             'pricing.basic_cta': 'Choose Basic Plan',
             'pricing.pro_badge': 'MOST POPULAR',
             'pricing.pro_name': 'Freelancer Pro Plan',
@@ -1074,6 +1099,11 @@
             'pricing.pro_f6': 'Proactive AI alerts & automatic Google Drive',
             'pricing.pro_f7': 'Team time tracking (1 free seat) & hours-to-invoice',
             'pricing.pro_f8': 'Priority access to new fiscal features',
+            'pricing.pro_f9': 'Employee Daily Services Log connected to Daily Cash Closing',
+            'pricing.addon_booking_badge': 'Optional add-on · Any plan',
+            'pricing.addon_booking_title': '24/7 Online Booking + QR Code (0% commission)',
+            'pricing.addon_booking_desc': 'Replace external booking platforms from your own account: no-signup public booking link for your clients, ready-to-print QR code for your premises, service catalog with durations, and direct sync into your Agenda. Available as an add-on to Basic or Pro from the web portal.',
+            'pricing.addon_booking_cta': 'Activate in Portal',
             'pricing.pro_cta': 'Choose Pro Plan',
             'pricing.vip_name': 'VIP Ambassadors Program',
             'pricing.vip_sub': 'Special Launch Rate (Limited Spots)',
@@ -1087,7 +1117,7 @@
             'pricing.vip_f5': 'Special launch rate: €11.11/mo* (over 40% savings vs Pro)',
             'pricing.vip_disclaimer': '*Special rate subject to active subscription and general terms of service. Does not include team management or hours-to-invoice conversion (exclusive to Pro Plan).',
             'pricing.vip_cta': 'Claim my VIP spot',
-            'pricing.fair_use': '*Service subject to Fair Use Policy: automated Artificial Intelligence features (500 scans/month, 100 daily AI Advisor queries, 15 online BOE & AEAT lookups/month) and bank statement parsing (3 bank and 3 card statements/month) are subject to technical operational security limits and service availability to prevent automated or abusive usage. AI responses are purely informational and do not replace the opinion of a certified tax advisor. Only the Freelancer Pro Plan includes team time tracking with 1 free employee seat and hours-to-invoice conversion (additional seats cost €2.99/month + VAT). The VIP Ambassadors Program preferential launch rate (€11.11/month, 111 spots limit) requires keeping an active subscription in good standing, is subject to general terms of service and to possible extraordinary revisions if external infrastructure/AI provider costs or regulatory requirements change substantially. Payments processed 100% securely by Stripe. Cancel anytime.',
+            'pricing.fair_use': '*Service subject to Fair Use Policy: automated Artificial Intelligence features (500 scans/month, 100 daily AI Advisor queries, 15 online BOE & AEAT lookups/month) and bank statement parsing (3 bank and 3 card statements/month) are subject to technical operational security limits and service availability to prevent automated or abusive usage. AI responses are purely informational and do not replace the opinion of a certified tax advisor. Only the Freelancer Pro Plan includes team time tracking with 1 free employee seat and hours-to-invoice conversion (additional seats cost €2.99/month + VAT). The optional 24/7 Online Booking + QR B2B add-on (€14.99/month + VAT, 0% commission) is contracted separately on any plan. The VIP Ambassadors Program preferential launch rate (€11.11/month, 111 spots limit) requires keeping an active subscription in good standing, is subject to general terms of service and to possible extraordinary revisions if external infrastructure/AI provider costs or regulatory requirements change substantially. Payments processed 100% securely by Stripe. Cancel anytime.',
             'security.eyebrow': 'Security & GDPR Privacy',
             'security.title': 'Your fiscal data protected to banking standards',
             'security.desc': 'Biometric lock (Face ID / Touch ID), Discrete Mode to hide amounts in public, full GDPR export, EU servers, and passwordless Cl@ve-style web login (QR scan or temporary key with per-device sign-out).',
