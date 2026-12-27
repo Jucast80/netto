@@ -1063,14 +1063,19 @@
           el("bizName").textContent = bName;
           document.title = bName + " · " + (state.lang === "es" ? "Reservar cita" : "Book appointment");
           const logoBox = el("bizLogo");
-          if (state.data.logo_url) {
-            const img = document.createElement("img");
-            img.src = state.data.logo_url;
-            img.alt = bName;
-            img.className = "biz-logo";
-            logoBox.replaceWith(img);
-          } else {
-            logoBox.textContent = bName.charAt(0).toUpperCase();
+          if (logoBox) {
+            if (state.data.logo_url) {
+              if (logoBox.tagName !== "IMG" || logoBox.getAttribute("src") !== state.data.logo_url) {
+                const img = document.createElement("img");
+                img.id = "bizLogo";
+                img.src = state.data.logo_url;
+                img.alt = bName;
+                img.className = "biz-logo";
+                logoBox.replaceWith(img);
+              }
+            } else {
+              logoBox.textContent = bName.charAt(0).toUpperCase();
+            }
           }
 
           state.selectedDate = formatYMD(new Date());
@@ -1226,14 +1231,19 @@
         document.title = bName + " · " + t("mSub");
 
         const logoBox = el("mBizLogo");
-        if (md.logo_url) {
-          const img = document.createElement("img");
-          img.src = md.logo_url;
-          img.alt = bName;
-          img.className = "biz-logo";
-          logoBox.replaceWith(img);
-        } else {
-          logoBox.textContent = bName.charAt(0).toUpperCase();
+        if (logoBox) {
+          if (md.logo_url) {
+            if (logoBox.tagName !== "IMG" || logoBox.getAttribute("src") !== md.logo_url) {
+              const img = document.createElement("img");
+              img.id = "mBizLogo";
+              img.src = md.logo_url;
+              img.alt = bName;
+              img.className = "biz-logo";
+              logoBox.replaceWith(img);
+            }
+          } else {
+            logoBox.textContent = bName.charAt(0).toUpperCase();
+          }
         }
 
         const pill = el("mStatusPill");
@@ -1484,6 +1494,7 @@
         el("mErrBox").classList.add("hidden");
         el("mOkBox").classList.add("hidden");
         el("mCancelConfirm").classList.remove("hidden");
+        el("mCancelConfirm").scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
 
       el("mCancelNo").onclick = () => {
@@ -1512,6 +1523,7 @@
           el("mOkBox").textContent = t("mCancelledOk");
           el("mOkBox").classList.remove("hidden");
           renderManageView();
+          el("mOkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
         } catch {
           errBox.textContent = t("errGeneric");
           errBox.classList.remove("hidden");
@@ -1560,6 +1572,7 @@
           el("mOkBox").textContent = t("mRescheduledOk");
           el("mOkBox").classList.remove("hidden");
           renderManageView();
+          el("mOkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
         } catch {
           errBox.textContent = t("errGeneric");
           errBox.classList.remove("hidden");
