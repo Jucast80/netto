@@ -456,6 +456,42 @@
       background: #fef2f2;
       border: 1px solid #fecaca;
     }
+    .my-booking-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      margin-top: 8px;
+    }
+    .my-booking-main { min-width: 0; flex: 1; }
+    .my-booking-svc { font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .my-booking-when { font-size: 12px; font-weight: 600; color: var(--sub); margin-top: 1px; }
+    .my-booking-link {
+      flex-shrink: 0;
+      border: 1.5px solid var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -487,6 +523,11 @@
           <p id="bizSub" class="biz-sub"></p>
         </div>
       </div>
+
+      <section id="myBookingsCard" class="card hidden">
+        <div class="step-title" data-i18n="myBookingsTitle"></div>
+        <div id="myBookingsList"></div>
+      </section>
 
       <section class="card">
         <div class="step-title"><span class="step-num">1</span><span data-i18n="step1"></span></div>
@@ -549,9 +590,14 @@
       </div>
       <button id="icsBtn" class="cta" type="button" style="margin-top:16px;"></button>
       <button id="newBtn" class="cta-secondary" type="button"></button>
+      <div id="successMyBookingsBox" class="manage-box hidden" style="margin-top:16px;">
+        <div class="manage-box-title" data-i18n="myBookingsTitle"></div>
+        <div id="successMyBookingsList"></div>
+      </div>
     </div>
 
     <div id="manageView" class="hidden">
+      <a id="mBackLink" class="back-link hidden" href="#"></a>
       <div class="biz-header">
         <div id="mBizLogo" class="biz-logo">N</div>
         <div>
@@ -663,6 +709,9 @@
           mCancelling: "Cancelando…",
           mCancelledOk: "Tu cita ha sido cancelada.",
           mPolicyLabel: "Política de cambios y cancelación: ",
+          myBookingsTitle: "Mis citas reservadas",
+          myBookingsManage: "Gestionar / Cancelar",
+          mBackToBooking: "← Volver a la agenda del negocio",
           poweredBy: "Reservas gestionadas con"
         },
         en: {
@@ -729,6 +778,9 @@
           mCancelling: "Cancelling…",
           mCancelledOk: "Your appointment has been cancelled.",
           mPolicyLabel: "Cancellation policy: ",
+          myBookingsTitle: "My booked appointments",
+          myBookingsManage: "Manage / Cancel",
+          mBackToBooking: "← Back to business schedule",
           poweredBy: "Bookings powered by"
         }
       };
@@ -816,6 +868,7 @@
         el("mCancelPrompt").textContent = t("mCancelPrompt");
         el("mCancelYes").textContent = t("mCancelYes");
         el("mCancelNo").textContent = t("mCancelNo");
+        el("mBackLink").textContent = t("mBackToBooking");
         document.querySelectorAll("[data-i18n]").forEach((node) => {
           node.textContent = t(node.getAttribute("data-i18n"));
         });
@@ -1046,6 +1099,113 @@
         area.appendChild(grid);
       }
 
+      function getStorageKey(targetSlug) {
+        return "netto_my_bookings_" + String(targetSlug || "").toLowerCase();
+      }
+
+      function saveLocalBooking(targetSlug, record) {
+        if (!targetSlug || !record || !record.token) return;
+        try {
+          const key = getStorageKey(targetSlug);
+          const raw = localStorage.getItem(key);
+          const list = Array.isArray(JSON.parse(raw || "[]")) ? JSON.parse(raw || "[]") : [];
+          const idx = list.findIndex((item) => item.token === record.token || (record.id && item.id === record.id));
+          if (idx >= 0) {
+            list[idx] = { ...list[idx], ...record };
+          } else {
+            list.push(record);
+          }
+          list.sort((a, b) => (a.appointment_date + " " + a.start_time).localeCompare(b.appointment_date + " " + b.start_time));
+          localStorage.setItem(key, JSON.stringify(list));
+        } catch {}
+      }
+
+      function loadLocalBookings(targetSlug) {
+        if (!targetSlug) return [];
+        try {
+          const raw = localStorage.getItem(getStorageKey(targetSlug));
+          const list = JSON.parse(raw || "[]");
+          if (!Array.isArray(list)) return [];
+          const today = formatYMD(new Date());
+          return list
+            .filter((item) => item && item.token && item.status !== "cancelled" && item.status !== "completed" && item.appointment_date >= today)
+            .sort((a, b) => (a.appointment_date + " " + a.start_time).localeCompare(b.appointment_date + " " + b.start_time));
+        } catch {
+          return [];
+        }
+      }
+
+      function updateLocalBookingByToken(tok, patch) {
+        if (!tok) return;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!key || !key.startsWith("netto_my_bookings_")) continue;
+            const list = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(list)) continue;
+            let changed = false;
+            const next = list.map((item) => {
+              if (item && item.token === tok) {
+                changed = true;
+                return { ...item, ...patch };
+              }
+              return item;
+            });
+            if (changed) {
+              localStorage.setItem(key, JSON.stringify(next));
+            }
+          }
+        } catch {}
+      }
+
+      function renderMyBookingsRows(container, list) {
+        container.replaceChildren();
+        list.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "my-booking-row";
+          const main = document.createElement("div");
+          main.className = "my-booking-main";
+          const svc = document.createElement("div");
+          svc.className = "my-booking-svc";
+          svc.textContent = item.service_name || (state.lang === "es" ? "Cita" : "Appointment");
+          const when = document.createElement("div");
+          when.className = "my-booking-when";
+          const dateLabel = String(item.appointment_date || "").split("-").reverse().join("/");
+          when.textContent = dateLabel + " · " + item.start_time + " – " + item.end_time;
+          main.appendChild(svc);
+          main.appendChild(when);
+          const link = document.createElement("a");
+          link.className = "my-booking-link";
+          link.href = item.manage_url || ("https://nettoapp.eu/reservar/?token=" + encodeURIComponent(item.token));
+          link.textContent = t("myBookingsManage");
+          row.appendChild(main);
+          row.appendChild(link);
+          container.appendChild(row);
+        });
+      }
+
+      function renderMyBookings() {
+        const list = loadLocalBookings(slug);
+        const card = el("myBookingsCard");
+        if (card) {
+          if (list.length > 0) {
+            renderMyBookingsRows(el("myBookingsList"), list);
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        }
+        const okBox = el("successMyBookingsBox");
+        if (okBox) {
+          if (list.length > 1) {
+            renderMyBookingsRows(el("successMyBookingsList"), list);
+            okBox.classList.remove("hidden");
+          } else {
+            okBox.classList.add("hidden");
+          }
+        }
+      }
+
       async function loadBusiness() {
         applyStaticText();
         if (!/^[a-z0-9-]{3,40}$/.test(slug)) {
@@ -1080,6 +1240,7 @@
 
           state.selectedDate = formatYMD(new Date());
           renderGdprText();
+          renderMyBookings();
           renderServices();
           renderDateStrip();
           el("loadingView").classList.add("hidden");
@@ -1207,9 +1368,25 @@
             el("manageUrlText").textContent = body.manage_url;
             el("openManageLink").href = body.manage_url;
             el("manageLinkBox").classList.remove("hidden");
+            try {
+              const extractedToken = new URL(body.manage_url).searchParams.get("token");
+              if (extractedToken) {
+                saveLocalBooking(slug, {
+                  id: body.id,
+                  token: extractedToken.toLowerCase(),
+                  manage_url: body.manage_url,
+                  service_name: body.service_name,
+                  appointment_date: body.appointment_date,
+                  start_time: body.start_time,
+                  end_time: body.end_time,
+                  status: body.status
+                });
+              }
+            } catch {}
           } else {
             el("manageLinkBox").classList.add("hidden");
           }
+          renderMyBookings();
 
           el("bookingView").classList.add("hidden");
           el("successView").classList.remove("hidden");
@@ -1282,6 +1459,17 @@
           policyEl.classList.remove("hidden");
         } else {
           policyEl.classList.add("hidden");
+        }
+
+        const backLink = el("mBackLink");
+        if (backLink) {
+          if (md.slug) {
+            backLink.href = "https://nettoapp.eu/reservar/?b=" + encodeURIComponent(md.slug);
+            backLink.textContent = t("mBackToBooking");
+            backLink.classList.remove("hidden");
+          } else {
+            backLink.classList.add("hidden");
+          }
         }
 
         const editable = appt.status === "pending" || appt.status === "confirmed";
@@ -1455,6 +1643,14 @@
             return;
           }
           state.manageData = await res.json();
+          if (state.manageData && state.manageData.appointment) {
+            updateLocalBookingByToken(manageToken, {
+              status: state.manageData.appointment.status,
+              appointment_date: state.manageData.appointment.appointment_date,
+              start_time: state.manageData.appointment.start_time,
+              end_time: state.manageData.appointment.end_time
+            });
+          }
           state.mSelectedDate = formatYMD(new Date());
           renderManageView();
           el("loadingView").classList.add("hidden");
@@ -1519,6 +1715,7 @@
             return;
           }
           state.manageData.appointment.status = "cancelled";
+          updateLocalBookingByToken(manageToken, { status: "cancelled" });
           el("mCancelConfirm").classList.add("hidden");
           el("mOkBox").textContent = t("mCancelledOk");
           el("mOkBox").classList.remove("hidden");
@@ -1567,6 +1764,11 @@
           state.manageData.appointment.appointment_date = body.appointment_date;
           state.manageData.appointment.start_time = body.start_time;
           state.manageData.appointment.end_time = body.end_time;
+          updateLocalBookingByToken(manageToken, {
+            appointment_date: body.appointment_date,
+            start_time: body.start_time,
+            end_time: body.end_time
+          });
           el("mReschedulePanel").classList.add("hidden");
           el("mConfirmReschedule").classList.add("hidden");
           el("mOkBox").textContent = t("mRescheduledOk");
@@ -1588,6 +1790,7 @@
         el("successView").classList.add("hidden");
         el("formCard").classList.add("hidden");
         el("bookingView").classList.remove("hidden");
+        renderMyBookings();
         loadSlotsForDate(state.selectedDate);
       };
       el("langToggle").onclick = () => {
@@ -1600,6 +1803,7 @@
             renderManageSlots();
           }
         } else if (state.data) {
+          renderMyBookings();
           renderServices();
           renderStaffAndSteps();
           renderDateStrip();
