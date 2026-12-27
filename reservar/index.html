@@ -191,11 +191,39 @@
     .date-wd { font-size: 10.5px; font-weight: 700; text-transform: uppercase; opacity: 0.8; }
     .date-num { font-size: 18px; font-weight: 800; margin-top: 2px; }
     .date-mo { font-size: 10px; font-weight: 600; opacity: 0.8; }
+    .slots-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .legend-dot.avail {
+      background: var(--card);
+      border: 1.5px solid var(--emerald);
+    }
+    .legend-dot.busy {
+      background: #e2e8f0;
+      border: 1.5px solid #cbd5e1;
+    }
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-top: 12px;
     }
     .slot-btn {
       border: 1.5px solid var(--border);
@@ -212,6 +240,14 @@
       border-color: var(--emerald);
       background: var(--emerald);
       color: #fff;
+    }
+    .slot-btn.busy {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      color: #94a3b8;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      opacity: 0.75;
     }
     .field { margin-bottom: 12px; }
     .field label {
@@ -574,6 +610,8 @@
           step4: "Tus datos",
           anyStaff: "Cualquiera disponible",
           noSlots: "No quedan huecos libres este día. Prueba otra fecha.",
+          legendAvailable: "Disponible",
+          legendBusy: "Ocupado",
           closedDay: "Cerrado este día.",
           loadingSlots: "Buscando huecos libres…",
           lblName: "Nombre y apellidos *",
@@ -638,6 +676,8 @@
           step4: "Your details",
           anyStaff: "Any available",
           noSlots: "No open slots left on this day. Try another date.",
+          legendAvailable: "Available",
+          legendBusy: "Booked",
           closedDay: "Closed on this day.",
           loadingSlots: "Checking open slots…",
           lblName: "Full name *",
@@ -898,16 +938,42 @@
         }
       }
 
+      function buildSlotsLegend() {
+        const legend = document.createElement("div");
+        legend.className = "slots-legend";
+
+        const availItem = document.createElement("span");
+        availItem.className = "legend-item";
+        const availDot = document.createElement("span");
+        availDot.className = "legend-dot avail";
+        availItem.appendChild(availDot);
+        availItem.appendChild(document.createTextNode(t("legendAvailable")));
+
+        const busyItem = document.createElement("span");
+        busyItem.className = "legend-item";
+        const busyDot = document.createElement("span");
+        busyDot.className = "legend-dot busy";
+        busyItem.appendChild(busyDot);
+        busyItem.appendChild(document.createTextNode(t("legendBusy")));
+
+        legend.appendChild(availItem);
+        legend.appendChild(busyItem);
+        return legend;
+      }
+
       function renderSlots() {
         const area = el("slotsArea");
-        area.innerHTML = "";
+        area.replaceChildren();
         if (!state.selectedService || !state.selectedDate) return;
 
         const parts = state.selectedDate.split("-").map(Number);
         const dt = new Date(parts[0], parts[1] - 1, parts[2]);
         const sched = (state.data.working_hours || {})[WEEKDAYS[dt.getDay()]];
         if (!sched || !sched.enabled) {
-          area.innerHTML = '<p style="color:var(--sub);font-size:13px;margin-top:12px;">' + t("closedDay") + '</p>';
+          const p = document.createElement("p");
+          p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+          p.textContent = t("closedDay");
+          area.appendChild(p);
           return;
         }
 
@@ -935,27 +1001,46 @@
               return bs !== null && be !== null && cur < be && end > bs;
             });
           });
-          if (hasFreeStaff) slots.push(fromMin(cur));
+          slots.push({ time: fromMin(cur), busy: !hasFreeStaff });
         }
 
         if (slots.length === 0) {
-          area.innerHTML = '<p style="color:var(--sub);font-size:13px;margin-top:12px;">' + t("noSlots") + '</p>';
+          const p = document.createElement("p");
+          p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+          p.textContent = t("noSlots");
+          area.appendChild(p);
           return;
         }
 
+        const hasFree = slots.some((s) => !s.busy);
+        if (!hasFree) {
+          const p = document.createElement("p");
+          p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+          p.textContent = t("noSlots");
+          area.appendChild(p);
+        }
+
+        area.appendChild(buildSlotsLegend());
         const grid = document.createElement("div");
         grid.className = "slots-grid";
-        slots.forEach((timeStr) => {
+        slots.forEach((slot) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "slot-btn" + (state.selectedTime === timeStr ? " active" : "");
-          btn.textContent = timeStr;
-          btn.onclick = () => {
-            state.selectedTime = timeStr;
-            renderSlots();
-            el("formCard").classList.remove("hidden");
-            el("formCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          };
+          btn.textContent = slot.time;
+          if (slot.busy) {
+            btn.className = "slot-btn busy";
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            btn.setAttribute("title", t("legendBusy"));
+          } else {
+            btn.className = "slot-btn" + (state.selectedTime === slot.time ? " active" : "");
+            btn.onclick = () => {
+              state.selectedTime = slot.time;
+              renderSlots();
+              el("formCard").classList.remove("hidden");
+              el("formCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            };
+          }
           grid.appendChild(btn);
         });
         area.appendChild(grid);
@@ -1292,14 +1377,14 @@
         for (let cur = openMin; cur + dur <= closeMin; cur += interval) {
           if (cur < earliestMin) continue;
           const end = cur + dur;
-          if (state.mSelectedDate === appt.appointment_date && fromMin(cur) === appt.start_time) continue;
+          const isCurrent = state.mSelectedDate === appt.appointment_date && fromMin(cur) === appt.start_time;
           const taken = state.mBusyIntervals.some((b) => {
             if (b.staff_key !== staffKey) return false;
             const bs = toMin(b.start_time);
             const be = toMin(b.end_time);
             return bs !== null && be !== null && cur < be && end > bs;
           });
-          if (!taken) slots.push(fromMin(cur));
+          slots.push({ time: fromMin(cur), busy: isCurrent || taken });
         }
 
         if (slots.length === 0) {
@@ -1310,18 +1395,34 @@
           return;
         }
 
+        const hasFree = slots.some((s) => !s.busy);
+        if (!hasFree) {
+          const p = document.createElement("p");
+          p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+          p.textContent = t("noSlots");
+          area.appendChild(p);
+        }
+
+        area.appendChild(buildSlotsLegend());
         const grid = document.createElement("div");
         grid.className = "slots-grid";
-        slots.forEach((timeStr) => {
+        slots.forEach((slot) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "slot-btn" + (state.mSelectedTime === timeStr ? " active" : "");
-          btn.textContent = timeStr;
-          btn.onclick = () => {
-            state.mSelectedTime = timeStr;
-            renderManageSlots();
-            el("mConfirmReschedule").classList.remove("hidden");
-          };
+          btn.textContent = slot.time;
+          if (slot.busy) {
+            btn.className = "slot-btn busy";
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            btn.setAttribute("title", t("legendBusy"));
+          } else {
+            btn.className = "slot-btn" + (state.mSelectedTime === slot.time ? " active" : "");
+            btn.onclick = () => {
+              state.mSelectedTime = slot.time;
+              renderManageSlots();
+              el("mConfirmReschedule").classList.remove("hidden");
+            };
+          }
           grid.appendChild(btn);
         });
         area.appendChild(grid);
