@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Reservar Cita · Netto App</title>
+  <meta name="description" content="Reserva tu cita online en segundos. Confirmación rápida, sin descargar aplicaciones." />
+  <meta name="theme-color" content="#059669" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --sub: #64748b;
+      --border: #e2e8f0;
+      --accent: #db2777;
+      --accent-soft: #fdf2f8;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--emerald);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+    .biz-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .biz-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .biz-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .biz-sub { font-size: 13px; color: var(--sub); margin-top: 2px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .step-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sub);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+    .svc-list { display: flex; flex-direction: column; gap: 8px; }
+    .svc-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: var(--card);
+      text-align: left;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+    .svc-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .svc-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .svc-meta { font-size: 12.5px; color: var(--sub); margin-top: 2px; }
+    .svc-price { font-size: 15px; font-weight: 800; color: var(--emerald); white-space: nowrap; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .date-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .date-strip::-webkit-scrollbar { display: none; }
+    .date-chip {
+      flex: 0 0 60px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .date-chip.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .date-chip.closed { opacity: 0.4; }
+    .date-wd { font-size: 10.5px; font-weight: 700; text-transform: uppercase; opacity: 0.8; }
+    .date-num { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .date-mo { font-size: 10px; font-weight: 600; opacity: 0.8; }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .slot-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 11px;
+      padding: 10px 4px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+    .slot-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #fff;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+    .cta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--emerald);
+      color: #fff;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .cta:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cta-secondary {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .err-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .center-state {
+      text-align: center;
+      padding: 48px 20px;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--emerald);
+      border-radius: 999px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ok-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 32px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-weight: 900;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .powered {
+      text-align: center;
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 22px;
+    }
+    .powered a { color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://nettoapp.eu/">
+      <span class="brand-dot">N</span>
+      <span>Netto App</span>
+    </a>
+    <button id="langToggle" class="lang-btn" type="button">EN</button>
+  </header>
+
+  <main class="wrap">
+    <div id="loadingView" class="card center-state">
+      <div class="spinner"></div>
+      <p id="loadingText" style="color:var(--sub);font-weight:600;"></p>
+    </div>
+
+    <div id="errorView" class="card center-state hidden">
+      <h2 id="errorTitle" style="font-size:19px;margin-bottom:8px;"></h2>
+      <p id="errorDesc" style="color:var(--sub);font-size:14px;"></p>
+    </div>
+
+    <div id="bookingView" class="hidden">
+      <div class="biz-header">
+        <div id="bizLogo" class="biz-logo">N</div>
+        <div>
+          <h1 id="bizName" class="biz-name"></h1>
+          <p id="bizSub" class="biz-sub"></p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="step-title"><span class="step-num">1</span><span data-i18n="step1"></span></div>
+        <div id="servicesList" class="svc-list"></div>
+      </section>
+
+      <section id="staffCard" class="card hidden">
+        <div class="step-title"><span class="step-num">2</span><span data-i18n="step2"></span></div>
+        <div id="staffList" class="pill-row"></div>
+      </section>
+
+      <section id="dateCard" class="card hidden">
+        <div class="step-title"><span class="step-num" id="dateStepNum">2</span><span data-i18n="step3"></span></div>
+        <div id="dateStrip" class="date-strip"></div>
+        <div id="slotsArea"></div>
+      </section>
+
+      <section id="formCard" class="card hidden">
+        <div class="step-title"><span class="step-num" id="formStepNum">3</span><span data-i18n="step4"></span></div>
+        <div id="formErr" class="err-box hidden"></div>
+        <form id="bookingForm" novalidate>
+          <input class="hp" type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" />
+          <div class="field">
+            <label for="clientName" data-i18n="lblName"></label>
+            <input id="clientName" type="text" required maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="clientPhone" data-i18n="lblPhone"></label>
+            <input id="clientPhone" type="tel" required maxlength="20" placeholder="612 345 678" />
+          </div>
+          <div class="field">
+            <label for="clientEmail" data-i18n="lblEmail"></label>
+            <input id="clientEmail" type="email" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="clientNotes" data-i18n="lblNotes"></label>
+            <textarea id="clientNotes" rows="2" maxlength="300"></textarea>
+          </div>
+          <button id="submitBtn" class="cta" type="submit"></button>
+        </form>
+      </section>
+    </div>
+
+    <div id="successView" class="card hidden">
+      <div class="ok-icon">✓</div>
+      <h2 id="okTitle" style="text-align:center;font-size:21px;margin-bottom:6px;"></h2>
+      <p id="okSub" style="text-align:center;color:var(--sub);font-size:13.5px;margin-bottom:16px;"></p>
+      <div id="okSummary"></div>
+      <button id="icsBtn" class="cta" type="button" style="margin-top:16px;"></button>
+      <button id="newBtn" class="cta-secondary" type="button"></button>
+    </div>
+
+    <p class="powered">
+      <span data-i18n="poweredBy"></span> <a href="https://nettoapp.eu/">Netto App</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const API_URL = "https://mjxyncbtlwvnrlbvrpmq.supabase.co/functions/v1/public-booking";
+
+      const I18N = {
+        es: {
+          loading: "Cargando agenda disponible…",
+          notFoundTitle: "Enlace de reservas no disponible",
+          notFoundDesc: "Comprueba que la dirección sea correcta o contacta directamente con el negocio.",
+          bizSub: "Reserva online sin registro · Confirmación rápida",
+          step1: "Elige un servicio",
+          step2: "Elige profesional",
+          step3: "Elige día y hora",
+          step4: "Tus datos",
+          anyStaff: "Cualquiera disponible",
+          noSlots: "No quedan huecos libres este día. Prueba otra fecha.",
+          closedDay: "Cerrado este día.",
+          loadingSlots: "Buscando huecos libres…",
+          lblName: "Nombre y apellidos *",
+          lblPhone: "Teléfono / WhatsApp *",
+          lblEmail: "Email (opcional)",
+          lblNotes: "Notas (opcional)",
+          submit: "Confirmar reserva",
+          submitting: "Confirmando…",
+          errFields: "Escribe tu nombre y un teléfono válido.",
+          errSlotTaken: "Ese horario acaba de ocuparse. Elige otro hueco.",
+          errGeneric: "No se pudo completar la reserva. Inténtalo de nuevo.",
+          okConfirmed: "¡Cita confirmada!",
+          okPending: "¡Solicitud recibida!",
+          okConfirmedSub: "Te esperamos en la fecha y hora indicadas.",
+          okPendingSub: "El negocio revisará y confirmará tu cita en breve.",
+          addCal: "Añadir a mi calendario (.ics)",
+          bookAnother: "Reservar otra cita",
+          sumService: "Servicio",
+          sumStaff: "Profesional",
+          sumWhen: "Fecha y hora",
+          sumPrice: "Precio",
+          poweredBy: "Reservas gestionadas con"
+        },
+        en: {
+          loading: "Loading available schedule…",
+          notFoundTitle: "Booking link unavailable",
+          notFoundDesc: "Please check the link or contact the business directly.",
+          bizSub: "Online booking · No app download needed",
+          step1: "Choose a service",
+          step2: "Choose staff member",
+          step3: "Pick date & time",
+          step4: "Your details",
+          anyStaff: "Any available",
+          noSlots: "No open slots left on this day. Try another date.",
+          closedDay: "Closed on this day.",
+          loadingSlots: "Checking open slots…",
+          lblName: "Full name *",
+          lblPhone: "Phone / WhatsApp *",
+          lblEmail: "Email (optional)",
+          lblNotes: "Notes (optional)",
+          submit: "Confirm booking",
+          submitting: "Confirming…",
+          errFields: "Enter your name and a valid phone number.",
+          errSlotTaken: "That slot was just taken. Please pick another time.",
+          errGeneric: "Could not complete the booking. Please try again.",
+          okConfirmed: "Appointment confirmed!",
+          okPending: "Request received!",
+          okConfirmedSub: "We look forward to seeing you at the selected time.",
+          okPendingSub: "The business will review and confirm your booking shortly.",
+          addCal: "Add to calendar (.ics)",
+          bookAnother: "Book another appointment",
+          sumService: "Service",
+          sumStaff: "Staff",
+          sumWhen: "Date & time",
+          sumPrice: "Price",
+          poweredBy: "Bookings powered by"
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get("b") || params.get("s") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+
+      const state = {
+        lang: (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es",
+        data: null,
+        selectedService: null,
+        selectedStaffKey: "any",
+        selectedDate: null,
+        selectedTime: null,
+        busyIntervals: [],
+        lastConfirmation: null
+      };
+
+      const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+      const el = (id) => document.getElementById(id);
+      const t = (k) => I18N[state.lang][k] || k;
+
+      function formatYMD(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function toMin(hhmm) {
+        const m = String(hhmm || "").match(/^(\d{2}):(\d{2})$/);
+        return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+      }
+      function fromMin(min) {
+        return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+      }
+      function eur(val) {
+        return Number(val || 0).toFixed(2).replace(".", state.lang === "es" ? "," : ".") + " €";
+      }
+
+      function applyStaticText() {
+        document.documentElement.lang = state.lang;
+        el("langToggle").textContent = state.lang === "es" ? "EN" : "ES";
+        el("loadingText").textContent = t("loading");
+        el("errorTitle").textContent = t("notFoundTitle");
+        el("errorDesc").textContent = t("notFoundDesc");
+        el("bizSub").textContent = t("bizSub");
+        el("submitBtn").textContent = t("submit");
+        el("icsBtn").textContent = t("addCal");
+        el("newBtn").textContent = t("bookAnother");
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          node.textContent = t(node.getAttribute("data-i18n"));
+        });
+      }
+
+      function showError() {
+        el("loadingView").classList.add("hidden");
+        el("bookingView").classList.add("hidden");
+        el("errorView").classList.remove("hidden");
+      }
+
+      function renderServices() {
+        const box = el("servicesList");
+        box.innerHTML = "";
+        state.data.services.forEach((svc) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "svc-item" + (state.selectedService && state.selectedService.id === svc.id ? " active" : "");
+          const left = document.createElement("div");
+          const nm = document.createElement("div");
+          nm.className = "svc-name";
+          nm.textContent = svc.name;
+          const meta = document.createElement("div");
+          meta.className = "svc-meta";
+          meta.textContent = svc.duration_minutes + " min" + (svc.category ? " · " + svc.category : "");
+          left.appendChild(nm);
+          left.appendChild(meta);
+          const pr = document.createElement("div");
+          pr.className = "svc-price";
+          pr.textContent = Number(svc.default_price) > 0 ? eur(svc.default_price) : "";
+          btn.appendChild(left);
+          btn.appendChild(pr);
+          btn.onclick = () => {
+            state.selectedService = svc;
+            state.selectedTime = null;
+            renderServices();
+            renderStaffAndSteps();
+            el("dateCard").classList.remove("hidden");
+            loadSlotsForDate(state.selectedDate);
+          };
+          box.appendChild(btn);
+        });
+      }
+
+      function renderStaffAndSteps() {
+        const staff = state.data.staff || [];
+        const hasChoice = staff.length > 1;
+        el("staffCard").classList.toggle("hidden", !state.selectedService || !hasChoice);
+        el("dateStepNum").textContent = hasChoice ? "3" : "2";
+        el("formStepNum").textContent = hasChoice ? "4" : "3";
+        if (!hasChoice) {
+          state.selectedStaffKey = staff[0] ? staff[0].key : "owner";
+          return;
+        }
+        const list = el("staffList");
+        list.innerHTML = "";
+        const options = [{ key: "any", name: t("anyStaff") }].concat(staff);
+        options.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill" + (state.selectedStaffKey === s.key ? " active" : "");
+          btn.textContent = s.name;
+          btn.onclick = () => {
+            state.selectedStaffKey = s.key;
+            state.selectedTime = null;
+            renderStaffAndSteps();
+            renderSlots();
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function renderDateStrip() {
+        const strip = el("dateStrip");
+        strip.innerHTML = "";
+        const locale = state.lang === "es" ? "es-ES" : "en-US";
+        const maxDays = Math.min(30, Number(state.data.max_advance_days) || 14);
+        const count = Math.min(21, maxDays);
+        const now = new Date();
+        const wh = state.data.working_hours || {};
+
+        for (let i = 0; i < count; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          const ymd = formatYMD(d);
+          const wdKey = WEEKDAYS[d.getDay()];
+          const enabled = wh[wdKey] ? Boolean(wh[wdKey].enabled) : true;
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "date-chip" + (state.selectedDate === ymd ? " active" : "") + (!enabled ? " closed" : "");
+          chip.innerHTML =
+            '<div class="date-wd"></div>' +
+            '<div class="date-num">' + d.getDate() + '</div>' +
+            '<div class="date-mo"></div>';
+          chip.querySelector(".date-wd").textContent = d.toLocaleDateString(locale, { weekday: "short" }).replace(".", "");
+          chip.querySelector(".date-mo").textContent = d.toLocaleDateString(locale, { month: "short" }).replace(".", "");
+          chip.onclick = () => {
+            state.selectedDate = ymd;
+            state.selectedTime = null;
+            el("formCard").classList.add("hidden");
+            renderDateStrip();
+            loadSlotsForDate(ymd);
+          };
+          strip.appendChild(chip);
+        }
+      }
+
+      async function loadSlotsForDate(ymd) {
+        if (!ymd) return;
+        const area = el("slotsArea");
+        area.innerHTML = '<p style="color:var(--sub);font-size:13px;margin-top:12px;">' + t("loadingSlots") + '</p>';
+        try {
+          const res = await fetch(API_URL + "?slug=" + encodeURIComponent(slug) + "&date=" + encodeURIComponent(ymd));
+          if (!res.ok) throw new Error("fetch_err");
+          const json = await res.json();
+          state.busyIntervals = Array.isArray(json.busy_intervals) ? json.busy_intervals : [];
+          renderSlots();
+        } catch {
+          area.innerHTML = '<p style="color:var(--danger);font-size:13px;margin-top:12px;">' + t("errGeneric") + '</p>';
+        }
+      }
+
+      function renderSlots() {
+        const area = el("slotsArea");
+        area.innerHTML = "";
+        if (!state.selectedService || !state.selectedDate) return;
+
+        const parts = state.selectedDate.split("-").map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        const sched = (state.data.working_hours || {})[WEEKDAYS[dt.getDay()]];
+        if (!sched || !sched.enabled) {
+          area.innerHTML = '<p style="color:var(--sub);font-size:13px;margin-top:12px;">' + t("closedDay") + '</p>';
+          return;
+        }
+
+        const openMin = toMin(sched.open);
+        const closeMin = toMin(sched.close);
+        const dur = Number(state.selectedService.duration_minutes) || 30;
+        const interval = Number(state.data.slot_interval_minutes) || 15;
+        const minNotice = Number(state.data.min_notice_hours) || 0;
+        const now = new Date();
+        const todayStr = formatYMD(now);
+        const earliestMin = state.selectedDate === todayStr ? now.getHours() * 60 + now.getMinutes() + minNotice * 60 : 0;
+
+        const staffList = state.data.staff || [{ key: "owner" }];
+        const candidates = state.selectedStaffKey === "any" ? staffList.map((s) => s.key) : [state.selectedStaffKey];
+
+        const slots = [];
+        for (let cur = openMin; cur + dur <= closeMin; cur += interval) {
+          if (cur < earliestMin) continue;
+          const end = cur + dur;
+          const hasFreeStaff = candidates.some((sKey) => {
+            return !state.busyIntervals.some((b) => {
+              if (b.staff_key !== sKey) return false;
+              const bs = toMin(b.start_time);
+              const be = toMin(b.end_time);
+              return bs !== null && be !== null && cur < be && end > bs;
+            });
+          });
+          if (hasFreeStaff) slots.push(fromMin(cur));
+        }
+
+        if (slots.length === 0) {
+          area.innerHTML = '<p style="color:var(--sub);font-size:13px;margin-top:12px;">' + t("noSlots") + '</p>';
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "slots-grid";
+        slots.forEach((timeStr) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn" + (state.selectedTime === timeStr ? " active" : "");
+          btn.textContent = timeStr;
+          btn.onclick = () => {
+            state.selectedTime = timeStr;
+            renderSlots();
+            el("formCard").classList.remove("hidden");
+            el("formCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          };
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      async function loadBusiness() {
+        applyStaticText();
+        if (!/^[a-z0-9-]{3,40}$/.test(slug)) {
+          showError();
+          return;
+        }
+        try {
+          const res = await fetch(API_URL + "?slug=" + encodeURIComponent(slug));
+          if (!res.ok) {
+            showError();
+            return;
+          }
+          state.data = await res.json();
+          const bName = state.data.business_name || "Negocio";
+          el("bizName").textContent = bName;
+          document.title = bName + " · " + (state.lang === "es" ? "Reservar cita" : "Book appointment");
+          const logoBox = el("bizLogo");
+          if (state.data.logo_url) {
+            const img = document.createElement("img");
+            img.src = state.data.logo_url;
+            img.alt = bName;
+            img.className = "biz-logo";
+            logoBox.replaceWith(img);
+          } else {
+            logoBox.textContent = bName.charAt(0).toUpperCase();
+          }
+
+          state.selectedDate = formatYMD(new Date());
+          renderServices();
+          renderDateStrip();
+          el("loadingView").classList.add("hidden");
+          el("bookingView").classList.remove("hidden");
+        } catch {
+          showError();
+        }
+      }
+
+      function downloadIcs() {
+        const c = state.lastConfirmation;
+        if (!c) return;
+        const cleanDate = c.appointment_date.replace(/-/g, "");
+        const st = c.start_time.replace(":", "") + "00";
+        const et = c.end_time.replace(":", "") + "00";
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Netto App//Booking//ES",
+          "BEGIN:VEVENT",
+          "DTSTART:" + cleanDate + "T" + st,
+          "DTEND:" + cleanDate + "T" + et,
+          "SUMMARY:" + c.service_name + " - " + c.business_name,
+          "DESCRIPTION:" + (c.staff_name || ""),
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "cita-" + c.appointment_date + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      el("bookingForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = el("formErr");
+        errBox.classList.add("hidden");
+
+        const name = el("clientName").value.trim();
+        const phone = el("clientPhone").value.trim();
+        const email = el("clientEmail").value.trim();
+        const notes = el("clientNotes").value.trim();
+        const website = el("hpWebsite").value;
+
+        if (name.length < 2 || phone.replace(/\D+/g, "").length < 9) {
+          errBox.textContent = t("errFields");
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const btn = el("submitBtn");
+        btn.disabled = true;
+        btn.textContent = t("submitting");
+
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              slug,
+              service_id: state.selectedService.id,
+              staff_key: state.selectedStaffKey,
+              date: state.selectedDate,
+              start_time: state.selectedTime,
+              client_name: name,
+              client_phone: phone,
+              client_email: email || undefined,
+              notes: notes || undefined,
+              website
+            })
+          });
+          const body = await res.json().catch(() => ({}));
+          if (res.status === 409) {
+            errBox.textContent = t("errSlotTaken");
+            errBox.classList.remove("hidden");
+            loadSlotsForDate(state.selectedDate);
+            return;
+          }
+          if (!res.ok) {
+            errBox.textContent = t("errGeneric");
+            errBox.classList.remove("hidden");
+            return;
+          }
+
+          state.lastConfirmation = body;
+          const isConfirmed = body.status === "confirmed";
+          el("okTitle").textContent = isConfirmed ? t("okConfirmed") : t("okPending");
+          el("okSub").textContent = isConfirmed ? t("okConfirmedSub") : t("okPendingSub");
+
+          const rows = [
+            [t("sumService"), body.service_name + " (" + body.duration_minutes + " min)"],
+            [t("sumWhen"), body.appointment_date.split("-").reverse().join("/") + " · " + body.start_time + " – " + body.end_time]
+          ];
+          if (body.staff_name) rows.push([t("sumStaff"), body.staff_name]);
+          if (Number(body.service_price) > 0) rows.push([t("sumPrice"), eur(body.service_price)]);
+
+          const sumEl = el("okSummary");
+          sumEl.innerHTML = "";
+          rows.forEach(([k, v]) => {
+            const row = document.createElement("div");
+            row.className = "summary-row";
+            const s1 = document.createElement("span");
+            s1.style.color = "var(--sub)";
+            s1.textContent = k;
+            const s2 = document.createElement("strong");
+            s2.textContent = v;
+            row.appendChild(s1);
+            row.appendChild(s2);
+            sumEl.appendChild(row);
+          });
+
+          el("bookingView").classList.add("hidden");
+          el("successView").classList.remove("hidden");
+        } catch {
+          errBox.textContent = t("errGeneric");
+          errBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t("submit");
+        }
+      });
+
+      el("icsBtn").onclick = downloadIcs;
+      el("newBtn").onclick = () => {
+        state.selectedTime = null;
+        el("successView").classList.add("hidden");
+        el("formCard").classList.add("hidden");
+        el("bookingView").classList.remove("hidden");
+        loadSlotsForDate(state.selectedDate);
+      };
+      el("langToggle").onclick = () => {
+        state.lang = state.lang === "es" ? "en" : "es";
+        applyStaticText();
+        if (state.data) {
+          renderServices();
+          renderStaffAndSteps();
+          renderDateStrip();
+          renderSlots();
+        }
+      };
+
+      loadBusiness();
+    })();
+  </script>
+</body>
+</html>
