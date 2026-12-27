@@ -333,6 +333,93 @@
       cursor: pointer;
     }
     .gdpr-box a { color: var(--emerald); font-weight: 700; text-decoration: underline; }
+    .manage-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .manage-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .manage-url {
+      font-size: 11.5px;
+      color: var(--sub);
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .manage-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      flex: 1;
+      min-width: 120px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-sm.primary {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .btn-danger {
+      width: 100%;
+      border: 1.5px solid #fecaca;
+      border-radius: 14px;
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-danger:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .status-confirmed { background: var(--emerald-soft); color: var(--emerald); }
+    .status-pending { background: #fef3c7; color: #b45309; }
+    .status-cancelled { background: #fef2f2; color: #b91c1c; }
+    .status-completed { background: #e0f2fe; color: #0369a1; }
+    .policy-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.45;
+    }
+    .confirm-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -416,8 +503,54 @@
       <h2 id="okTitle" style="text-align:center;font-size:21px;margin-bottom:6px;"></h2>
       <p id="okSub" style="text-align:center;color:var(--sub);font-size:13.5px;margin-bottom:16px;"></p>
       <div id="okSummary"></div>
+      <div id="manageLinkBox" class="manage-box hidden">
+        <div class="manage-box-title" data-i18n="manageBoxTitle"></div>
+        <div id="manageUrlText" class="manage-url"></div>
+        <div class="manage-actions">
+          <button id="copyManageBtn" class="btn-sm primary" type="button"></button>
+          <a id="openManageLink" class="btn-sm" href="#"></a>
+        </div>
+      </div>
       <button id="icsBtn" class="cta" type="button" style="margin-top:16px;"></button>
       <button id="newBtn" class="cta-secondary" type="button"></button>
+    </div>
+
+    <div id="manageView" class="hidden">
+      <div class="biz-header">
+        <div id="mBizLogo" class="biz-logo">N</div>
+        <div>
+          <h1 id="mBizName" class="biz-name"></h1>
+          <p id="mBizSub" class="biz-sub"></p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div id="mStatusPill" class="status-pill status-confirmed"></div>
+        <div id="mErrBox" class="err-box hidden"></div>
+        <div id="mOkBox" class="hidden" style="background:var(--emerald-soft);border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:12px;"></div>
+        <div id="mSummary"></div>
+        <div id="mPolicyNote" class="policy-note hidden"></div>
+
+        <div id="mActionButtons" class="hidden" style="margin-top:14px;">
+          <button id="mRescheduleToggle" class="cta" type="button"></button>
+          <button id="mCancelToggle" class="btn-danger" type="button"></button>
+        </div>
+
+        <div id="mReschedulePanel" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+          <div class="step-title" data-i18n="mPickNewDate"></div>
+          <div id="mDateStrip" class="date-strip"></div>
+          <div id="mSlotsArea"></div>
+          <button id="mConfirmReschedule" class="cta hidden" type="button" style="margin-top:12px;"></button>
+        </div>
+
+        <div id="mCancelConfirm" class="confirm-box hidden">
+          <p id="mCancelPrompt" style="font-size:13px;font-weight:700;color:#991b1b;margin-bottom:10px;"></p>
+          <div class="manage-actions">
+            <button id="mCancelYes" class="btn-sm" style="background:#ef4444;border-color:#ef4444;color:#fff;" type="button"></button>
+            <button id="mCancelNo" class="btn-sm" type="button"></button>
+          </div>
+        </div>
+      </section>
     </div>
 
     <p class="powered">
@@ -468,6 +601,30 @@
           sumStaff: "Profesional",
           sumWhen: "Fecha y hora",
           sumPrice: "Precio",
+          manageBoxTitle: "Enlace para cancelar o cambiar tu cita",
+          copyLink: "Copiar enlace",
+          copied: "¡Copiado!",
+          openManage: "Gestionar cita",
+          mSub: "Gestión de tu cita",
+          mNotFoundTitle: "Enlace de cita no válido",
+          mNotFoundDesc: "El enlace puede haber caducado o no ser correcto. Contacta directamente con el negocio.",
+          mStatusConfirmed: "Confirmada",
+          mStatusPending: "Pendiente de confirmación",
+          mStatusCancelled: "Cancelada",
+          mStatusCompleted: "Completada",
+          mStatusNoShow: "No presentado",
+          mBtnReschedule: "Cambiar fecha u hora",
+          mBtnCancel: "Cancelar cita",
+          mPickNewDate: "Elige una nueva fecha y hora",
+          mConfirmReschedule: "Confirmar nuevo horario",
+          mRescheduling: "Actualizando…",
+          mRescheduledOk: "¡Cita reprogramada correctamente!",
+          mCancelPrompt: "¿Seguro que deseas cancelar esta cita?",
+          mCancelYes: "Sí, cancelar",
+          mCancelNo: "No, mantener",
+          mCancelling: "Cancelando…",
+          mCancelledOk: "Tu cita ha sido cancelada.",
+          mPolicyLabel: "Política de cambios y cancelación: ",
           poweredBy: "Reservas gestionadas con"
         },
         en: {
@@ -508,12 +665,37 @@
           sumStaff: "Staff",
           sumWhen: "Date & time",
           sumPrice: "Price",
+          manageBoxTitle: "Link to cancel or reschedule your appointment",
+          copyLink: "Copy link",
+          copied: "Copied!",
+          openManage: "Manage booking",
+          mSub: "Manage your appointment",
+          mNotFoundTitle: "Invalid booking link",
+          mNotFoundDesc: "This link may be expired or incorrect. Please contact the business directly.",
+          mStatusConfirmed: "Confirmed",
+          mStatusPending: "Pending confirmation",
+          mStatusCancelled: "Cancelled",
+          mStatusCompleted: "Completed",
+          mStatusNoShow: "No-show",
+          mBtnReschedule: "Reschedule date or time",
+          mBtnCancel: "Cancel appointment",
+          mPickNewDate: "Pick a new date and time",
+          mConfirmReschedule: "Confirm new time",
+          mRescheduling: "Updating…",
+          mRescheduledOk: "Your appointment has been rescheduled!",
+          mCancelPrompt: "Are you sure you want to cancel this appointment?",
+          mCancelYes: "Yes, cancel",
+          mCancelNo: "No, keep it",
+          mCancelling: "Cancelling…",
+          mCancelledOk: "Your appointment has been cancelled.",
+          mPolicyLabel: "Cancellation policy: ",
           poweredBy: "Bookings powered by"
         }
       };
 
       const params = new URLSearchParams(window.location.search);
       const slug = (params.get("b") || params.get("s") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+      const manageToken = (params.get("token") || "").trim().toLowerCase();
 
       const state = {
         lang: (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es",
@@ -523,7 +705,11 @@
         selectedDate: null,
         selectedTime: null,
         busyIntervals: [],
-        lastConfirmation: null
+        lastConfirmation: null,
+        manageData: null,
+        mSelectedDate: null,
+        mSelectedTime: null,
+        mBusyIntervals: []
       };
 
       const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -581,6 +767,15 @@
         el("submitBtn").textContent = t("submit");
         el("icsBtn").textContent = t("addCal");
         el("newBtn").textContent = t("bookAnother");
+        el("copyManageBtn").textContent = t("copyLink");
+        el("openManageLink").textContent = t("openManage");
+        el("mBizSub").textContent = t("mSub");
+        el("mRescheduleToggle").textContent = t("mBtnReschedule");
+        el("mCancelToggle").textContent = t("mBtnCancel");
+        el("mConfirmReschedule").textContent = t("mConfirmReschedule");
+        el("mCancelPrompt").textContent = t("mCancelPrompt");
+        el("mCancelYes").textContent = t("mCancelYes");
+        el("mCancelNo").textContent = t("mCancelNo");
         document.querySelectorAll("[data-i18n]").forEach((node) => {
           node.textContent = t(node.getAttribute("data-i18n"));
         });
@@ -874,6 +1069,7 @@
               client_phone: phone,
               client_email: email || undefined,
               notes: notes || undefined,
+              lang: state.lang,
               website
             })
           });
@@ -917,6 +1113,14 @@
             sumEl.appendChild(row);
           });
 
+          if (body.manage_url) {
+            el("manageUrlText").textContent = body.manage_url;
+            el("openManageLink").href = body.manage_url;
+            el("manageLinkBox").classList.remove("hidden");
+          } else {
+            el("manageLinkBox").classList.add("hidden");
+          }
+
           el("bookingView").classList.add("hidden");
           el("successView").classList.remove("hidden");
         } catch {
@@ -927,6 +1131,342 @@
           btn.textContent = t("submit");
         }
       });
+
+      function renderManageView() {
+        const md = state.manageData;
+        if (!md || !md.appointment) return;
+        const appt = md.appointment;
+        const bName = md.business_name || "Negocio";
+        el("mBizName").textContent = bName;
+        document.title = bName + " · " + t("mSub");
+
+        const logoBox = el("mBizLogo");
+        if (md.logo_url) {
+          const img = document.createElement("img");
+          img.src = md.logo_url;
+          img.alt = bName;
+          img.className = "biz-logo";
+          logoBox.replaceWith(img);
+        } else {
+          logoBox.textContent = bName.charAt(0).toUpperCase();
+        }
+
+        const pill = el("mStatusPill");
+        pill.className = "status-pill";
+        if (appt.status === "confirmed") { pill.classList.add("status-confirmed"); pill.textContent = t("mStatusConfirmed"); }
+        else if (appt.status === "pending") { pill.classList.add("status-pending"); pill.textContent = t("mStatusPending"); }
+        else if (appt.status === "cancelled") { pill.classList.add("status-cancelled"); pill.textContent = t("mStatusCancelled"); }
+        else if (appt.status === "completed") { pill.classList.add("status-completed"); pill.textContent = t("mStatusCompleted"); }
+        else { pill.classList.add("status-cancelled"); pill.textContent = t("mStatusNoShow"); }
+
+        const rows = [
+          [t("sumService"), appt.service_name + " (" + appt.duration_minutes + " min)"],
+          [t("sumWhen"), appt.appointment_date.split("-").reverse().join("/") + " · " + appt.start_time + " – " + appt.end_time]
+        ];
+        if (appt.staff_name) rows.push([t("sumStaff"), appt.staff_name]);
+        if (Number(appt.service_price) > 0) rows.push([t("sumPrice"), eur(appt.service_price)]);
+
+        const sumEl = el("mSummary");
+        sumEl.replaceChildren();
+        rows.forEach(([k, v]) => {
+          const row = document.createElement("div");
+          row.className = "summary-row";
+          const s1 = document.createElement("span");
+          s1.style.color = "var(--sub)";
+          s1.textContent = k;
+          const s2 = document.createElement("strong");
+          s2.textContent = v;
+          row.appendChild(s1);
+          row.appendChild(s2);
+          sumEl.appendChild(row);
+        });
+
+        const policyEl = el("mPolicyNote");
+        if (md.cancellation_policy) {
+          policyEl.textContent = t("mPolicyLabel") + md.cancellation_policy;
+          policyEl.classList.remove("hidden");
+        } else {
+          policyEl.classList.add("hidden");
+        }
+
+        const editable = appt.status === "pending" || appt.status === "confirmed";
+        el("mActionButtons").classList.toggle("hidden", !editable);
+        if (!editable) {
+          el("mReschedulePanel").classList.add("hidden");
+          el("mCancelConfirm").classList.add("hidden");
+        }
+      }
+
+      function renderManageDateStrip() {
+        const strip = el("mDateStrip");
+        strip.replaceChildren();
+        const locale = state.lang === "es" ? "es-ES" : "en-US";
+        const maxDays = Math.min(30, Number(state.manageData.max_advance_days) || 14);
+        const count = Math.min(21, maxDays);
+        const now = new Date();
+        const wh = state.manageData.working_hours || {};
+
+        for (let i = 0; i < count; i++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+          const ymd = formatYMD(d);
+          const wdKey = WEEKDAYS[d.getDay()];
+          const enabled = wh[wdKey] ? Boolean(wh[wdKey].enabled) : true;
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "date-chip" + (state.mSelectedDate === ymd ? " active" : "") + (!enabled ? " closed" : "");
+          const wdDiv = document.createElement("div");
+          wdDiv.className = "date-wd";
+          wdDiv.textContent = d.toLocaleDateString(locale, { weekday: "short" }).replace(".", "");
+          const numDiv = document.createElement("div");
+          numDiv.className = "date-num";
+          numDiv.textContent = String(d.getDate());
+          const moDiv = document.createElement("div");
+          moDiv.className = "date-mo";
+          moDiv.textContent = d.toLocaleDateString(locale, { month: "short" }).replace(".", "");
+          chip.appendChild(wdDiv);
+          chip.appendChild(numDiv);
+          chip.appendChild(moDiv);
+          chip.onclick = () => {
+            state.mSelectedDate = ymd;
+            state.mSelectedTime = null;
+            el("mConfirmReschedule").classList.add("hidden");
+            renderManageDateStrip();
+            loadManageSlots(ymd);
+          };
+          strip.appendChild(chip);
+        }
+      }
+
+      async function loadManageSlots(ymd) {
+        const area = el("mSlotsArea");
+        area.replaceChildren();
+        const loadingP = document.createElement("p");
+        loadingP.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+        loadingP.textContent = t("loadingSlots");
+        area.appendChild(loadingP);
+
+        if (!state.manageData || !state.manageData.slug) {
+          loadingP.textContent = t("errGeneric");
+          return;
+        }
+        try {
+          const res = await fetch(API_URL + "?slug=" + encodeURIComponent(state.manageData.slug) + "&date=" + encodeURIComponent(ymd));
+          if (!res.ok) throw new Error("fetch_err");
+          const json = await res.json();
+          state.mBusyIntervals = Array.isArray(json.busy_intervals) ? json.busy_intervals : [];
+          renderManageSlots();
+        } catch {
+          loadingP.style.color = "var(--danger)";
+          loadingP.textContent = t("errGeneric");
+        }
+      }
+
+      function renderManageSlots() {
+        const area = el("mSlotsArea");
+        area.replaceChildren();
+        const appt = state.manageData.appointment;
+        if (!state.mSelectedDate || !appt) return;
+
+        const parts = state.mSelectedDate.split("-").map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        const sched = (state.manageData.working_hours || {})[WEEKDAYS[dt.getDay()]];
+        if (!sched || !sched.enabled) {
+          const p = document.createElement("p");
+          p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+          p.textContent = t("closedDay");
+          area.appendChild(p);
+          return;
+        }
+
+        const openMin = toMin(sched.open);
+        const closeMin = toMin(sched.close);
+        const dur = Number(appt.duration_minutes) || 30;
+        const interval = Number(state.manageData.slot_interval_minutes) || 15;
+        const minNotice = Number(state.manageData.min_notice_hours) || 0;
+        const now = new Date();
+        const todayStr = formatYMD(now);
+        const earliestMin = state.mSelectedDate === todayStr ? now.getHours() * 60 + now.getMinutes() + minNotice * 60 : 0;
+        const staffKey = appt.staff_key || "owner";
+
+        const slots = [];
+        for (let cur = openMin; cur + dur <= closeMin; cur += interval) {
+          if (cur < earliestMin) continue;
+          const end = cur + dur;
+          if (state.mSelectedDate === appt.appointment_date && fromMin(cur) === appt.start_time) continue;
+          const taken = state.mBusyIntervals.some((b) => {
+            if (b.staff_key !== staffKey) return false;
+            const bs = toMin(b.start_time);
+            const be = toMin(b.end_time);
+            return bs !== null && be !== null && cur < be && end > bs;
+          });
+          if (!taken) slots.push(fromMin(cur));
+        }
+
+        if (slots.length === 0) {
+          const p = document.createElement("p");
+          p.style.cssText = "color:var(--sub);font-size:13px;margin-top:12px;";
+          p.textContent = t("noSlots");
+          area.appendChild(p);
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "slots-grid";
+        slots.forEach((timeStr) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn" + (state.mSelectedTime === timeStr ? " active" : "");
+          btn.textContent = timeStr;
+          btn.onclick = () => {
+            state.mSelectedTime = timeStr;
+            renderManageSlots();
+            el("mConfirmReschedule").classList.remove("hidden");
+          };
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      async function loadManageAppointment() {
+        applyStaticText();
+        if (!/^[a-f0-9]{32,64}$/.test(manageToken)) {
+          el("errorTitle").textContent = t("mNotFoundTitle");
+          el("errorDesc").textContent = t("mNotFoundDesc");
+          showError();
+          return;
+        }
+        try {
+          const res = await fetch(API_URL + "?token=" + encodeURIComponent(manageToken));
+          if (!res.ok) {
+            el("errorTitle").textContent = t("mNotFoundTitle");
+            el("errorDesc").textContent = t("mNotFoundDesc");
+            showError();
+            return;
+          }
+          state.manageData = await res.json();
+          state.mSelectedDate = formatYMD(new Date());
+          renderManageView();
+          el("loadingView").classList.add("hidden");
+          el("manageView").classList.remove("hidden");
+        } catch {
+          el("errorTitle").textContent = t("mNotFoundTitle");
+          el("errorDesc").textContent = t("mNotFoundDesc");
+          showError();
+        }
+      }
+
+      el("copyManageBtn").onclick = async () => {
+        const urlText = el("manageUrlText").textContent;
+        if (!urlText) return;
+        try {
+          await navigator.clipboard.writeText(urlText);
+          el("copyManageBtn").textContent = t("copied");
+          setTimeout(() => { el("copyManageBtn").textContent = t("copyLink"); }, 2200);
+        } catch {}
+      };
+
+      el("mRescheduleToggle").onclick = () => {
+        el("mCancelConfirm").classList.add("hidden");
+        el("mErrBox").classList.add("hidden");
+        el("mOkBox").classList.add("hidden");
+        const panel = el("mReschedulePanel");
+        const willOpen = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden", !willOpen);
+        if (willOpen) {
+          renderManageDateStrip();
+          loadManageSlots(state.mSelectedDate);
+        }
+      };
+
+      el("mCancelToggle").onclick = () => {
+        el("mReschedulePanel").classList.add("hidden");
+        el("mErrBox").classList.add("hidden");
+        el("mOkBox").classList.add("hidden");
+        el("mCancelConfirm").classList.remove("hidden");
+      };
+
+      el("mCancelNo").onclick = () => {
+        el("mCancelConfirm").classList.add("hidden");
+      };
+
+      el("mCancelYes").onclick = async () => {
+        const btn = el("mCancelYes");
+        const errBox = el("mErrBox");
+        errBox.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = t("mCancelling");
+        try {
+          const res = await fetch(API_URL, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: manageToken, action: "cancel", lang: state.lang })
+          });
+          if (!res.ok) {
+            errBox.textContent = t("errGeneric");
+            errBox.classList.remove("hidden");
+            return;
+          }
+          state.manageData.appointment.status = "cancelled";
+          el("mCancelConfirm").classList.add("hidden");
+          el("mOkBox").textContent = t("mCancelledOk");
+          el("mOkBox").classList.remove("hidden");
+          renderManageView();
+        } catch {
+          errBox.textContent = t("errGeneric");
+          errBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t("mCancelYes");
+        }
+      };
+
+      el("mConfirmReschedule").onclick = async () => {
+        if (!state.mSelectedDate || !state.mSelectedTime) return;
+        const btn = el("mConfirmReschedule");
+        const errBox = el("mErrBox");
+        errBox.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = t("mRescheduling");
+        try {
+          const res = await fetch(API_URL, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              token: manageToken,
+              action: "reschedule",
+              date: state.mSelectedDate,
+              start_time: state.mSelectedTime,
+              lang: state.lang
+            })
+          });
+          const body = await res.json().catch(() => ({}));
+          if (res.status === 409) {
+            errBox.textContent = t("errSlotTaken");
+            errBox.classList.remove("hidden");
+            loadManageSlots(state.mSelectedDate);
+            return;
+          }
+          if (!res.ok) {
+            errBox.textContent = t("errGeneric");
+            errBox.classList.remove("hidden");
+            return;
+          }
+          state.manageData.appointment.appointment_date = body.appointment_date;
+          state.manageData.appointment.start_time = body.start_time;
+          state.manageData.appointment.end_time = body.end_time;
+          el("mReschedulePanel").classList.add("hidden");
+          el("mConfirmReschedule").classList.add("hidden");
+          el("mOkBox").textContent = t("mRescheduledOk");
+          el("mOkBox").classList.remove("hidden");
+          renderManageView();
+        } catch {
+          errBox.textContent = t("errGeneric");
+          errBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = t("mConfirmReschedule");
+        }
+      };
 
       el("icsBtn").onclick = downloadIcs;
       el("newBtn").onclick = () => {
@@ -939,7 +1479,13 @@
       el("langToggle").onclick = () => {
         state.lang = state.lang === "es" ? "en" : "es";
         applyStaticText();
-        if (state.data) {
+        if (state.manageData) {
+          renderManageView();
+          if (!el("mReschedulePanel").classList.contains("hidden")) {
+            renderManageDateStrip();
+            renderManageSlots();
+          }
+        } else if (state.data) {
           renderServices();
           renderStaffAndSteps();
           renderDateStrip();
@@ -947,7 +1493,11 @@
         }
       };
 
-      loadBusiness();
+      if (manageToken) {
+        loadManageAppointment();
+      } else {
+        loadBusiness();
+      }
     })();
   </script>
 </body>
