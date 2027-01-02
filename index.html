@@ -629,9 +629,12 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="pricing.addon_booking_desc">Sustituye plataformas de citas externas desde tu propia cuenta: enlace público sin registro para tus clientes, código QR listo para el local, catálogo de servicios con duración y confirmación directa en tu Agenda. Añadible en Plan Básico o Pro desde el portal web.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-3 shrink-0 w-full md:w-auto">
-                    <div class="flex items-baseline gap-1">
-                        <span class="text-3xl font-black text-ink">19,99€</span>
-                        <span class="text-xs text-slate-500 font-semibold" data-i18n="pricing.per_month_vat">/mes + IVA</span>
+                    <div class="flex flex-col items-start md:items-end">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-black text-ink">19,99€</span>
+                            <span class="text-xs text-slate-500 font-semibold" data-i18n="pricing.per_month_vat">/mes + IVA</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-brandDark" data-i18n="pricing.addon_booking_annual">o 199,00 €/año + IVA (2 meses gratis)</span>
                     </div>
                     <a href="/portal/" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-brand hover:bg-brandDark text-white text-xs font-extrabold transition-colors" data-i18n="pricing.addon_booking_cta">Activar en el Portal</a>
                 </div>
@@ -928,6 +931,7 @@
             'pricing.addon_booking_badge': 'Complemento opcional · Cualquier plan',
             'pricing.addon_booking_title': 'Reservas Online 24/7 + Código QR (0 % comisiones)',
             'pricing.addon_booking_desc': 'Sustituye plataformas de citas externas desde tu propia cuenta: enlace público sin registro para tus clientes, código QR listo para el local, catálogo de servicios con duración y confirmación directa en tu Agenda. Añadible en Plan Básico o Pro desde el portal web.',
+            'pricing.addon_booking_annual': 'o 199,00 €/año + IVA (2 meses gratis)',
             'pricing.addon_booking_cta': 'Activar en el Portal',
             'pricing.pro_cta': 'Elegir Plan Pro',
             'pricing.vip_name': 'Programa Embajadores VIP',
@@ -942,7 +946,7 @@
             'pricing.vip_f5': 'Tarifa preferente de lanzamiento: 11,11 €/mes* (más del 40% de ahorro frente a Pro)',
             'pricing.vip_disclaimer': '*Tarifa preferente sujeta a mantenimiento de suscripción activa y a condiciones generales del servicio. No incluye gestión horaria de equipo ni conversión de horas a factura (exclusivos de Plan Pro).',
             'pricing.vip_cta': 'Asegurar mi plaza VIP',
-            'pricing.fair_use': '*Servicio sujeto a Política de Uso Justo: las funcionalidades automatizadas de Inteligencia Artificial (500 escaneos/mes, 100 consultas diarias al Asesor IA, 15 consultas en línea BOE y AEAT/mes) y la lectura de extractos bancarios (3 de cuenta y 3 de tarjeta al mes) están sujetas a límites técnicos de seguridad operativa y disponibilidad del servicio, para evitar usos automatizados o abusivos. Las respuestas de IA tienen carácter meramente orientativo y no sustituyen el dictamen de un asesor fiscal colegiado. Solo el Plan Autónomo Pro incluye gestión horaria de equipo con 1 plaza de trabajador gratuita y conversión de horas a factura (plazas adicionales: 2,99 €/mes + IVA). El complemento opcional B2B Reservas Online 24/7 + QR (19,99 €/mes + IVA, 0 % comisiones) se contrata por separado en cualquier plan. La tarifa preferente de lanzamiento del Programa Embajadores VIP (11,11 €/mes, cupo de 111 plazas) requiere mantener la suscripción activa al corriente de pago y está sujeta a condiciones generales del servicio y a posibles revisiones extraordinarias si varían sustancialmente los costes de proveedores externos o requisitos regulatorios. Pagos procesados de forma 100% segura por Stripe. Cancela en cualquier momento.',
+            'pricing.fair_use': '*Servicio sujeto a Política de Uso Justo: las funcionalidades automatizadas de Inteligencia Artificial (500 escaneos/mes, 100 consultas diarias al Asesor IA, 15 consultas en línea BOE y AEAT/mes) y la lectura de extractos bancarios (3 de cuenta y 3 de tarjeta al mes) están sujetas a límites técnicos de seguridad operativa y disponibilidad del servicio, para evitar usos automatizados o abusivos. Las respuestas de IA tienen carácter meramente orientativo y no sustituyen el dictamen de un asesor fiscal colegiado. Solo el Plan Autónomo Pro incluye gestión horaria de equipo con 1 plaza de trabajador gratuita y conversión de horas a factura (plazas adicionales: 2,99 €/mes + IVA). El complemento opcional B2B Reservas Online 24/7 + QR (19,99 €/mes o 199,00 €/año + IVA, 0 % comisiones) se contrata por separado en cualquier plan. La tarifa preferente de lanzamiento del Programa Embajadores VIP (11,11 €/mes, cupo de 111 plazas) requiere mantener la suscripción activa al corriente de pago y está sujeta a condiciones generales del servicio y a posibles revisiones extraordinarias si varían sustancialmente los costes de proveedores externos o requisitos regulatorios. Pagos procesados de forma 100% segura por Stripe. Cancela en cualquier momento.',
             'security.eyebrow': 'Seguridad y Privacidad RGPD',
             'security.title': 'Tus datos fiscales protegidos como en tu banco',
             'security.desc': 'Bloqueo biométrico (Face ID / Touch ID), Modo Discreto para ocultar tus importes en público, exportación completa RGPD, servidores en la Unión Europea y acceso web sin contraseñas tipo Cl@ve Móvil (escaneando QR o clave temporal con cierre independiente por dispositivo).',
@@ -1103,6 +1107,7 @@
             'pricing.addon_booking_badge': 'Optional add-on · Any plan',
             'pricing.addon_booking_title': '24/7 Online Booking + QR Code (0% commission)',
             'pricing.addon_booking_desc': 'Replace external booking platforms from your own account: no-signup public booking link for your clients, ready-to-print QR code for your premises, service catalog with durations, and direct sync into your Agenda. Available as an add-on to Basic or Pro from the web portal.',
+            'pricing.addon_booking_annual': 'or €199.00/yr + VAT (2 months free)',
             'pricing.addon_booking_cta': 'Activate in Portal',
             'pricing.pro_cta': 'Choose Pro Plan',
             'pricing.vip_name': 'VIP Ambassadors Program',
@@ -1117,7 +1122,7 @@
             'pricing.vip_f5': 'Special launch rate: €11.11/mo* (over 40% savings vs Pro)',
             'pricing.vip_disclaimer': '*Special rate subject to active subscription and general terms of service. Does not include team management or hours-to-invoice conversion (exclusive to Pro Plan).',
             'pricing.vip_cta': 'Claim my VIP spot',
-            'pricing.fair_use': '*Service subject to Fair Use Policy: automated Artificial Intelligence features (500 scans/month, 100 daily AI Advisor queries, 15 online BOE & AEAT lookups/month) and bank statement parsing (3 bank and 3 card statements/month) are subject to technical operational security limits and service availability to prevent automated or abusive usage. AI responses are purely informational and do not replace the opinion of a certified tax advisor. Only the Freelancer Pro Plan includes team time tracking with 1 free employee seat and hours-to-invoice conversion (additional seats cost €2.99/month + VAT). The optional 24/7 Online Booking + QR B2B add-on (€19.99/month + VAT, 0% commission) is contracted separately on any plan. The VIP Ambassadors Program preferential launch rate (€11.11/month, 111 spots limit) requires keeping an active subscription in good standing, is subject to general terms of service and to possible extraordinary revisions if external infrastructure/AI provider costs or regulatory requirements change substantially. Payments processed 100% securely by Stripe. Cancel anytime.',
+            'pricing.fair_use': '*Service subject to Fair Use Policy: automated Artificial Intelligence features (500 scans/month, 100 daily AI Advisor queries, 15 online BOE & AEAT lookups/month) and bank statement parsing (3 bank and 3 card statements/month) are subject to technical operational security limits and service availability to prevent automated or abusive usage. AI responses are purely informational and do not replace the opinion of a certified tax advisor. Only the Freelancer Pro Plan includes team time tracking with 1 free employee seat and hours-to-invoice conversion (additional seats cost €2.99/month + VAT). The optional 24/7 Online Booking + QR B2B add-on (€19.99/month or €199.00/year + VAT, 0% commission) is contracted separately on any plan. The VIP Ambassadors Program preferential launch rate (€11.11/month, 111 spots limit) requires keeping an active subscription in good standing, is subject to general terms of service and to possible extraordinary revisions if external infrastructure/AI provider costs or regulatory requirements change substantially. Payments processed 100% securely by Stripe. Cancel anytime.',
             'security.eyebrow': 'Security & GDPR Privacy',
             'security.title': 'Your fiscal data protected to banking standards',
             'security.desc': 'Biometric lock (Face ID / Touch ID), Discrete Mode to hide amounts in public, full GDPR export, EU servers, and passwordless Cl@ve-style web login (QR scan or temporary key with per-device sign-out).',
